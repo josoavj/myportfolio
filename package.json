@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "netlify dev",
     "build": "echo 'Netlify will build this'",
-    "deploy": "netlify deploy --prod"
+    "deploy": "netlify deploy --prod",
+    "test": "node --test test/node/github-stats.test.js"
   },
   "dependencies": {
     "node-fetch": "^2.6.11"
