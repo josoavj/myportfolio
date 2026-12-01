@@ -51,7 +51,7 @@ class CacheService {
 
     // Vérifier s'il existe une requête en cours pour cette clé
     if (_pendingRequests.containsKey(key)) {
-      return await _pendingRequests[key] as Future<T>;
+      return await _pendingRequests[key] as T;
     }
 
     // Créer une nouvelle requête et la tracker
