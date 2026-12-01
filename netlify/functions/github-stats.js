@@ -4,6 +4,11 @@ const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const GITHUB_USERNAME = 'josoavj';
 const GITHUB_API = 'https://api.github.com';
 const GITHUB_GRAPHQL = 'https://api.github.com/graphql';
+const STATS_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
+let cachedStats;
+let cachedStatsExpiresAt = 0;
+let pendingStatsRequest;
 
 const headers = {
   'Authorization': `Bearer ${GITHUB_TOKEN}`,
@@ -212,6 +217,26 @@ async function calculateAverageContributionsPerDay(totalContributions) {
 }
 
 async function fetchGitHubStats() {
+  if (cachedStats && Date.now() < cachedStatsExpiresAt) {
+    return cachedStats;
+  }
+
+  if (pendingStatsRequest) {
+    return pendingStatsRequest;
+  }
+
+  pendingStatsRequest = fetchAndBuildGitHubStats();
+  try {
+    const stats = await pendingStatsRequest;
+    cachedStats = stats;
+    cachedStatsExpiresAt = Date.now() + STATS_CACHE_TTL_MS;
+    return stats;
+  } finally {
+    pendingStatsRequest = undefined;
+  }
+}
+
+async function fetchAndBuildGitHubStats() {
   try {
     // Données utilisateur
     const userData = await fetchUserData();
@@ -256,6 +281,7 @@ exports.handler = async (event, context) => {
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Content-Type': 'application/json',
+    'Cache-Control': 'public, s-maxage=21600, stale-while-revalidate=86400',
   };
 
   if (event.httpMethod === 'OPTIONS') {
@@ -282,4 +308,7 @@ exports.handler = async (event, context) => {
     };
   }
 };
+
+module.exports.calculateContributionsByYear = calculateContributionsByYear;
+module.exports.calculateThisYearContributions = calculateThisYearContributions;
 
