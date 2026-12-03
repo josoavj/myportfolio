@@ -24,7 +24,6 @@ class ProjectDetailPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = ref.watch(stringsProvider);
-    final allProjects = AppData.of(ref.watch(languageProvider)).projects;
     final isSmall = MediaQuery.sizeOf(context).width < 600;
 
     return Scaffold(
@@ -47,7 +46,7 @@ class ProjectDetailPage extends ConsumerWidget {
                 horizontal: isSmall ? 16 : 30,
                 vertical: 20,
               ),
-              child: _buildContent(context, isSmall, strings, allProjects),
+              child: _buildContent(context, isSmall, strings),
             ),
           ),
         ),
@@ -59,7 +58,6 @@ class ProjectDetailPage extends ConsumerWidget {
     BuildContext context,
     bool isSmall,
     AppStrings strings,
-    List<Project> allProjects,
   ) {
     final p = project;
     final hasCaseStudy = p.problem.isNotEmpty || p.solution.isNotEmpty;
@@ -153,8 +151,7 @@ class ProjectDetailPage extends ConsumerWidget {
             isSmall: isSmall,
             child: _buildStack(),
           ),
-        if (p.relatedProjects.isNotEmpty)
-          _buildRelated(context, isSmall, strings, allProjects),
+        if (p.relatedProjects.isNotEmpty) _RelatedProjects(project: p, isSmall: isSmall),
         const SizedBox(height: 60),
       ],
     );
@@ -331,21 +328,20 @@ class ProjectDetailPage extends ConsumerWidget {
     );
   }
 
-  Widget _buildRelated(
-    BuildContext context,
-    bool isSmall,
-    AppStrings strings,
-    List<Project> all,
-  ) {
-    final related = <Project>[];
-    for (final name in project.relatedProjects) {
-      for (final candidate in all) {
-        if (candidate.name.toLowerCase() == name.toLowerCase()) {
-          related.add(candidate);
-          break;
-        }
-      }
-    }
+}
+
+/// Projets liés, résolus dans la langue courante.
+class _RelatedProjects extends ConsumerWidget {
+  final Project project;
+  final bool isSmall;
+
+  const _RelatedProjects({required this.project, required this.isSmall});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = ref.watch(stringsProvider);
+    final all = AppData.of(ref.read(languageProvider)).projects;
+    final related = _resolve(all);
     if (related.isEmpty) return const SizedBox.shrink();
 
     return _Section(
@@ -355,45 +351,68 @@ class ProjectDetailPage extends ConsumerWidget {
         spacing: 12,
         runSpacing: 12,
         children: [
-          for (final r in related)
-            Semantics(
-              button: true,
-              label: strings.openProjectLabel(r.name),
-              child: InkWell(
-                onTap: () => openProject(context, r),
-                borderRadius: BorderRadius.circular(14),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: AppTheme.glassDecoration(
-                    color: Colors.blueGrey,
-                    opacity: 0.1,
-                    borderRadius: 14,
-                    showShadow: false,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      FaIcon(categoryIcon(r.category),
-                          size: 16, color: categoryColor(r.category)),
-                      const SizedBox(width: 10),
-                      Text(
-                        r.name,
-                        style: AppTheme.lexendRegular(
-                          14,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.arrow_outward,
-                          size: 14, color: Colors.blue.shade300),
-                    ],
-                  ),
+          for (final relatedProject in related)
+            _RelatedProjectLink(project: relatedProject),
+        ],
+      ),
+    );
+  }
+
+  List<Project> _resolve(List<Project> all) {
+    final related = <Project>[];
+    for (final name in project.relatedProjects) {
+      final match = all.where(
+        (candidate) => candidate.name.toLowerCase() == name.toLowerCase(),
+      );
+      if (match.isNotEmpty) related.add(match.first);
+    }
+    return related;
+  }
+}
+
+class _RelatedProjectLink extends ConsumerWidget {
+  final Project project;
+
+  const _RelatedProjectLink({required this.project});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = ref.watch(stringsProvider);
+
+    return Semantics(
+      button: true,
+      label: strings.openProjectLabel(project.name),
+      child: InkWell(
+        onTap: () => openProject(context, project),
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: AppTheme.glassDecoration(
+            color: Colors.blueGrey,
+            opacity: 0.1,
+            borderRadius: 14,
+            showShadow: false,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FaIcon(categoryIcon(project.category),
+                  size: 16, color: categoryColor(project.category)),
+              const SizedBox(width: 10),
+              Text(
+                project.name,
+                style: AppTheme.lexendRegular(
+                  14,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ),
-        ],
+              const SizedBox(width: 8),
+              Icon(Icons.arrow_outward,
+                  size: 14, color: Colors.blue.shade300),
+            ],
+          ),
+        ),
       ),
     );
   }
