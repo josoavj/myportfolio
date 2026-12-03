@@ -4,8 +4,7 @@ import 'package:myportfolio/models/skill.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 import 'package:myportfolio/widgets/section_title.dart';
 import 'package:myportfolio/widgets/stat_card.dart';
-import 'package:myportfolio/widgets/github_stats_widget.dart'
-    deferred as github_stats;
+import 'package:myportfolio/widgets/github_stats_widget.dart';
 import 'package:myportfolio/widgets/tech_badge.dart';
 import 'package:myportfolio/widgets/responsive_layout.dart';
 
@@ -18,13 +17,11 @@ class SkillsSection extends StatefulWidget {
 
 class _SkillsSectionState extends State<SkillsSection> {
   late final Map<String, List<Skill>> _skillsByCategory;
-  late final Future<void> _githubStatsLoader;
 
   @override
   void initState() {
     super.initState();
     _skillsByCategory = AppData.getSkillsByCategory();
-    _githubStatsLoader = github_stats.loadLibrary();
   }
 
   @override
@@ -163,17 +160,7 @@ class _SkillsSectionState extends State<SkillsSection> {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 50),
-        FutureBuilder<void>(
-          future: _githubStatsLoader,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.done) {
-              return github_stats.GitHubStatsWidget();
-            }
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          },
-        ),
+        const GitHubStatsWidget(),
       ],
     );
   }
