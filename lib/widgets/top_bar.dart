@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myportfolio/constants/app_constants.dart';
+import 'package:myportfolio/constants/home_section.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 
 /// Barre du haut flottante et centrée :
@@ -8,8 +12,8 @@ import 'package:myportfolio/utils/app_theme.dart';
 /// - Bouton « Menu » épuré à droite
 /// - Le tout contenu dans un bloc rectangulaire aux coins arrondis
 /// - Popup de navigation qui s'affiche sous la barre (aligné à droite sur desktop, centré sur mobile)
-class TopBar extends StatefulWidget {
-  final Map<String, GlobalKey> sections;
+class TopBar extends ConsumerStatefulWidget {
+  final Map<HomeSection, GlobalKey> sections;
   final ScrollController scrollController;
 
   const TopBar({
@@ -19,10 +23,10 @@ class TopBar extends StatefulWidget {
   });
 
   @override
-  State<TopBar> createState() => _TopBarState();
+  ConsumerState<TopBar> createState() => _TopBarState();
 }
 
-class _TopBarState extends State<TopBar> {
+class _TopBarState extends ConsumerState<TopBar> {
   bool _scrolled = false;
 
   @override
@@ -45,25 +49,25 @@ class _TopBarState extends State<TopBar> {
     }
   }
 
-  String _currentSection() {
-    String found = '';
-    double closest = double.infinity;
-    widget.sections.forEach((name, key) {
-      final context = key.currentContext;
-      if (context == null) return;
+  HomeSection _currentSection() {
+    var current = HomeSection.home;
+    var closest = double.infinity;
+    for (final section in HomeSection.values) {
+      final context = widget.sections[section]?.currentContext;
+      if (context == null) continue;
       final box = context.findRenderObject() as RenderBox?;
-      if (box == null || !box.attached) return;
+      if (box == null || !box.attached) continue;
       final distance = box.localToGlobal(Offset.zero).dy.abs();
       if (distance < closest) {
         closest = distance;
-        found = name;
+        current = section;
       }
-    });
-    return found;
+    }
+    return current;
   }
 
-  void _scrollToSection(String name) {
-    final context = widget.sections[name]?.currentContext;
+  void _scrollToSection(HomeSection section) {
+    final context = widget.sections[section]?.currentContext;
     if (context == null) return;
     Scrollable.ensureVisible(
       context,
@@ -81,21 +85,22 @@ class _TopBarState extends State<TopBar> {
     );
   }
 
-  Future<void> _openMenu() async {
+  Future<void> _openMenu(AppStrings strings) async {
     final active = _currentSection();
     final isMobile = MediaQuery.sizeOf(context).width < 600;
 
-    final selected = await showGeneralDialog<String>(
+    final selected = await showGeneralDialog<HomeSection>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Fermer le menu',
+      barrierLabel: strings.closeMenuLabel,
       barrierColor:
           isMobile ? Colors.black.withValues(alpha: 0.5) : Colors.transparent,
       transitionDuration: const Duration(milliseconds: 220),
       pageBuilder: (context, animation, secondaryAnimation) {
         return _MenuPanel(
-          sections: widget.sections.keys.toList(),
-          active: active,
+          sections: HomeSection.values,
+          activeSection: active,
+          strings: strings,
         );
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
@@ -120,6 +125,7 @@ class _TopBarState extends State<TopBar> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = ref.watch(stringsProvider);
     final isMobile = MediaQuery.sizeOf(context).width < 600;
 
     return Material(
@@ -156,9 +162,11 @@ class _TopBarState extends State<TopBar> {
                 ),
                 child: Row(
                   children: [
-                    _buildLogo(),
+                    _buildLogo(strings),
                     const Spacer(),
-                    _buildMenuButton(),
+                    _buildLanguageSwitch(),
+                    const SizedBox(width: 10),
+                    _buildMenuButton(strings),
                   ],
                 ),
               ),
@@ -169,10 +177,10 @@ class _TopBarState extends State<TopBar> {
     );
   }
 
-  Widget _buildLogo() {
+  Widget _buildLogo(AppStrings strings) {
     return Semantics(
       button: true,
-      label: 'Retour en haut de la page',
+      label: strings.backToTopLabel,
       child: InkWell(
         onTap: _scrollToTop,
         borderRadius: BorderRadius.circular(8),
@@ -192,12 +200,37 @@ class _TopBarState extends State<TopBar> {
     );
   }
 
-  Widget _buildMenuButton() {
+  Widget _buildLanguageSwitch() {
+    final currentLanguage = ref.watch(languageProvider);
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final language in AppLanguage.values)
+            _LanguageButton(
+              language: language,
+              isSelected: language == currentLanguage,
+              onTap: () =>
+                  ref.read(languageProvider.notifier).setLanguage(language),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMenuButton(AppStrings strings) {
     return Semantics(
       button: true,
-      label: 'Ouvrir le menu',
+      label: strings.openMenuLabel,
       child: InkWell(
-        onTap: _openMenu,
+        onTap: () => _openMenu(strings),
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -207,7 +240,7 @@ class _TopBarState extends State<TopBar> {
               const Icon(Icons.menu_rounded, color: Colors.white, size: 20),
               const SizedBox(width: 8),
               Text(
-                'Menu',
+                strings.menuLabel,
                 style: AppTheme.lexendRegular(
                   14,
                   color: Colors.white,
@@ -223,10 +256,15 @@ class _TopBarState extends State<TopBar> {
 }
 
 class _MenuPanel extends StatelessWidget {
-  final List<String> sections;
-  final String active;
+  final List<HomeSection> sections;
+  final HomeSection activeSection;
+  final AppStrings strings;
 
-  const _MenuPanel({required this.sections, required this.active});
+  const _MenuPanel({
+    required this.sections,
+    required this.activeSection,
+    required this.strings,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -284,13 +322,13 @@ class _MenuPanel extends StatelessWidget {
                           children: [
                             _buildHeader(context),
                             const SizedBox(height: 4),
-                            for (var i = 0; i < sections.length; i++)
+                            for (final (index, section) in sections.indexed)
                               _MenuItem(
-                                index: i + 1,
-                                label: sections[i],
-                                isActive: sections[i] == active,
+                                index: index + 1,
+                                label: strings.sectionLabel(section),
+                                isActive: section == activeSection,
                                 onTap: () =>
-                                    Navigator.of(context).pop(sections[i]),
+                                    Navigator.of(context).pop(section),
                               ),
                           ],
                         ),
@@ -312,7 +350,7 @@ class _MenuPanel extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            'NAVIGATION',
+            strings.navHeader,
             style: AppTheme.lexendRegular(
               11,
               color: Colors.grey.shade500,
@@ -321,7 +359,7 @@ class _MenuPanel extends StatelessWidget {
           ),
           const Spacer(),
           IconButton(
-            tooltip: 'Fermer le menu',
+            tooltip: strings.closeMenuLabel,
             icon: const Icon(Icons.close, color: Colors.white70, size: 22),
             onPressed: () => Navigator.of(context).pop(),
           ),
@@ -386,6 +424,49 @@ class _MenuItem extends StatelessWidget {
               if (isActive)
                 Icon(Icons.circle, size: 8, color: Colors.blue.shade300),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageButton extends StatelessWidget {
+  final AppLanguage language;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _LanguageButton({
+    required this.language,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: language.label,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(9),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? Colors.blue.withValues(alpha: 0.25)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Text(
+            language.code.toUpperCase(),
+            style: AppTheme.lexendRegular(
+              11,
+              color: isSelected ? Colors.white : Colors.white60,
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+            ),
           ),
         ),
       ),

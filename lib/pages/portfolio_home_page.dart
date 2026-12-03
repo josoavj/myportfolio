@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:myportfolio/constants/home_section.dart';
 import 'package:myportfolio/pages/about_section.dart';
 import 'package:myportfolio/pages/contact_section.dart';
 import 'package:myportfolio/pages/footer_section.dart';
@@ -21,13 +22,13 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
   late AnimationController _controller;
   late ScrollController _scrollController;
 
-  final Map<String, GlobalKey> _sectionKeys = {
-    'Accueil': GlobalKey(),
-    'À propos': GlobalKey(),
-    'Parcours': GlobalKey(),
-    'Compétences': GlobalKey(),
-    'Projets': GlobalKey(),
-    'Contact': GlobalKey(),
+  /// Construit le contenu sous le héros au frame suivant : le navigateur
+  /// peint le premier écran sans attendre la mise en page des autres sections.
+  bool _isBodyReady = false;
+
+  /// Une ancre par section, dans l'ordre d'affichage.
+  final Map<HomeSection, GlobalKey> _sectionKeys = {
+    for (final section in HomeSection.values) section: GlobalKey(),
   };
 
   @override
@@ -39,6 +40,9 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
       vsync: this,
     );
     _controller.forward();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _isBodyReady = true);
+    });
   }
 
   @override
@@ -62,25 +66,25 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
               controller: _scrollController,
               child: Column(
                 children: [
-                  HeaderSection(key: _sectionKeys['Accueil']),
+                  HeaderSection(key: _sectionKeys[HomeSection.home]),
                   _buildSection(
-                    key: _sectionKeys['À propos']!,
+                    key: _sectionKeys[HomeSection.about]!,
                     child: const AboutSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Parcours']!,
+                    key: _sectionKeys[HomeSection.journey]!,
                     child: const JourneySection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Compétences']!,
+                    key: _sectionKeys[HomeSection.skills]!,
                     child: const SkillsSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Projets']!,
+                    key: _sectionKeys[HomeSection.projects]!,
                     child: const ProjectsSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Contact']!,
+                    key: _sectionKeys[HomeSection.contact]!,
                     child: const ContactSection(),
                   ),
                   const FooterSection(),
@@ -114,7 +118,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
       color: color,
       child: AnimatedScrollSection(
         scrollController: _scrollController,
-        child: child,
+        child: _isBodyReady ? child : const SizedBox.shrink(),
       ),
     );
   }

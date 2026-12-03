@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:myportfolio/constants/app_data.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/models/project.dart';
 import 'package:myportfolio/services/github_provider.dart';
 import 'package:myportfolio/services/url_launcher_service.dart';
@@ -21,6 +23,7 @@ class ProjectDetailPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final strings = ref.watch(stringsProvider);
     final isSmall = MediaQuery.sizeOf(context).width < 600;
 
     return Scaffold(
@@ -29,7 +32,7 @@ class ProjectDetailPage extends ConsumerWidget {
         backgroundColor: const Color(0xFF0D1117),
         elevation: 0,
         leading: IconButton(
-          tooltip: 'Retour',
+          tooltip: strings.backLabel,
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
@@ -43,7 +46,7 @@ class ProjectDetailPage extends ConsumerWidget {
                 horizontal: isSmall ? 16 : 30,
                 vertical: 20,
               ),
-              child: _buildContent(context, isSmall),
+              child: _buildContent(context, isSmall, strings),
             ),
           ),
         ),
@@ -51,16 +54,20 @@ class ProjectDetailPage extends ConsumerWidget {
     );
   }
 
-  Widget _buildContent(BuildContext context, bool isSmall) {
+  Widget _buildContent(
+    BuildContext context,
+    bool isSmall,
+    AppStrings strings,
+  ) {
     final p = project;
     final hasCaseStudy = p.problem.isNotEmpty || p.solution.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildHero(isSmall),
+        _buildHero(isSmall, strings),
         const SizedBox(height: 28),
-        _buildFacts(),
+        _buildFacts(strings),
         const SizedBox(height: 28),
         _LanguageBreakdown(
           repoName: p.repoName,
@@ -72,19 +79,19 @@ class ProjectDetailPage extends ConsumerWidget {
         ],
         if (p.problem.isNotEmpty)
           _Section(
-            title: 'Contexte et objectif',
+            title: strings.detailContext,
             isSmall: isSmall,
             child: _Paragraph(p.problem),
           ),
         if (p.solution.isNotEmpty)
           _Section(
-            title: 'Solution',
+            title: strings.detailSolution,
             isSmall: isSmall,
             child: _Paragraph(p.solution),
           ),
         if (p.architecture.isNotEmpty || p.architectureItems.isNotEmpty)
           _Section(
-            title: 'Architecture',
+            title: strings.detailArchitecture,
             isSmall: isSmall,
             child: _ArchitectureList(
               intro: p.architecture,
@@ -93,19 +100,19 @@ class ProjectDetailPage extends ConsumerWidget {
           ),
         if (!hasCaseStudy && p.detailedDescription.isNotEmpty)
           _Section(
-            title: 'À propos',
+            title: strings.detailAbout,
             isSmall: isSmall,
             child: _Paragraph(p.detailedDescription),
           ),
         if (p.features.isNotEmpty)
           _Section(
-            title: 'Fonctionnalités',
+            title: strings.detailFeatures,
             isSmall: isSmall,
             child: _buildFeatures(),
           ),
         if (p.challenges.isNotEmpty)
           _Section(
-            title: 'Défis techniques',
+            title: strings.detailChallenges,
             isSmall: isSmall,
             child: Column(
               children: [
@@ -115,7 +122,7 @@ class ProjectDetailPage extends ConsumerWidget {
           ),
         if (p.results.isNotEmpty)
           _Section(
-            title: 'Chiffres clés',
+            title: strings.detailFigures,
             isSmall: isSmall,
             child: Wrap(
               spacing: 14,
@@ -127,30 +134,30 @@ class ProjectDetailPage extends ConsumerWidget {
           ),
         if (p.roadmap.isNotEmpty)
           _Section(
-            title: 'À venir',
+            title: strings.detailRoadmap,
             isSmall: isSmall,
             child: _BulletList(items: p.roadmap, icon: Icons.schedule),
           ),
         if (p.learnings.isNotEmpty)
           _Section(
-            title: 'Ce que j\'ai appris',
+            title: strings.detailLearnings,
             isSmall: isSmall,
             child:
                 _BulletList(items: p.learnings, icon: Icons.lightbulb_outline),
           ),
         if (p.stackByLayer.isNotEmpty || p.technologies.isNotEmpty)
           _Section(
-            title: 'Stack technique',
+            title: strings.detailStack,
             isSmall: isSmall,
             child: _buildStack(),
           ),
-        if (p.relatedProjects.isNotEmpty) _buildRelated(context, isSmall),
+        if (p.relatedProjects.isNotEmpty) _RelatedProjects(project: p, isSmall: isSmall),
         const SizedBox(height: 60),
       ],
     );
   }
 
-  Widget _buildHero(bool isSmall) {
+  Widget _buildHero(bool isSmall, AppStrings strings) {
     final p = project;
     final catColor = categoryColor(p.category);
 
@@ -162,7 +169,7 @@ class ProjectDetailPage extends ConsumerWidget {
           runSpacing: 8,
           children: [
             _Pill(
-                label: p.category,
+                label: strings.categoryLabel(p.category),
                 color: catColor,
                 faIcon: categoryIcon(p.category)),
             if (p.status.isNotEmpty)
@@ -195,24 +202,24 @@ class ProjectDetailPage extends ConsumerWidget {
           runSpacing: 12,
           children: [
             _ActionButton(
-              label: 'Code source',
+              label: strings.detailSourceCode,
               icon: Icons.code,
               url: p.url,
               primary: true,
             ),
             if (p.demoUrl != null)
               _ActionButton(
-                  label: 'Démo',
+                  label: strings.detailDemo,
                   icon: Icons.play_arrow_rounded,
                   url: p.demoUrl!),
             if (p.pageUrl != null)
               _ActionButton(
-                  label: 'Site officielle',
+                  label: strings.detailWebsite,
                   icon: Icons.web,
                   url: p.pageUrl!),
             if (p.docsUrl != null)
               _ActionButton(
-                  label: 'Documentation',
+                  label: strings.detailDocs,
                   icon: Icons.menu_book_outlined,
                   url: p.docsUrl!),
           ],
@@ -221,12 +228,12 @@ class ProjectDetailPage extends ConsumerWidget {
     );
   }
 
-  Widget _buildFacts() {
+  Widget _buildFacts(AppStrings strings) {
     final p = project;
     final facts = <MapEntry<String, String>>[
-      if (p.role.isNotEmpty) MapEntry('Rôle', p.role),
-      if (p.period.isNotEmpty) MapEntry('Période', p.period),
-      if (p.origin.isNotEmpty) MapEntry('Contexte', p.origin),
+      if (p.role.isNotEmpty) MapEntry(strings.detailRole, p.role),
+      if (p.period.isNotEmpty) MapEntry(strings.detailPeriod, p.period),
+      if (p.origin.isNotEmpty) MapEntry(strings.detailOrigin, p.origin),
     ];
     if (facts.isEmpty) return const SizedBox.shrink();
 
@@ -321,65 +328,91 @@ class ProjectDetailPage extends ConsumerWidget {
     );
   }
 
-  Widget _buildRelated(BuildContext context, bool isSmall) {
-    final all = AppData.getProjects();
-    final related = <Project>[];
-    for (final name in project.relatedProjects) {
-      for (final candidate in all) {
-        if (candidate.name.toLowerCase() == name.toLowerCase()) {
-          related.add(candidate);
-          break;
-        }
-      }
-    }
+}
+
+/// Projets liés, résolus dans la langue courante.
+class _RelatedProjects extends ConsumerWidget {
+  final Project project;
+  final bool isSmall;
+
+  const _RelatedProjects({required this.project, required this.isSmall});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = ref.watch(stringsProvider);
+    final all = AppData.of(ref.read(languageProvider)).projects;
+    final related = _resolve(all);
     if (related.isEmpty) return const SizedBox.shrink();
 
     return _Section(
-      title: 'Projets liés',
+      title: strings.detailRelatedProjects,
       isSmall: isSmall,
       child: Wrap(
         spacing: 12,
         runSpacing: 12,
         children: [
-          for (final r in related)
-            Semantics(
-              button: true,
-              label: 'Ouvrir le projet ${r.name}',
-              child: InkWell(
-                onTap: () => openProject(context, r),
-                borderRadius: BorderRadius.circular(14),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: AppTheme.glassDecoration(
-                    color: Colors.blueGrey,
-                    opacity: 0.1,
-                    borderRadius: 14,
-                    showShadow: false,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      FaIcon(categoryIcon(r.category),
-                          size: 16, color: categoryColor(r.category)),
-                      const SizedBox(width: 10),
-                      Text(
-                        r.name,
-                        style: AppTheme.lexendRegular(
-                          14,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.arrow_outward,
-                          size: 14, color: Colors.blue.shade300),
-                    ],
-                  ),
+          for (final relatedProject in related)
+            _RelatedProjectLink(project: relatedProject),
+        ],
+      ),
+    );
+  }
+
+  List<Project> _resolve(List<Project> all) {
+    final related = <Project>[];
+    for (final name in project.relatedProjects) {
+      final match = all.where(
+        (candidate) => candidate.name.toLowerCase() == name.toLowerCase(),
+      );
+      if (match.isNotEmpty) related.add(match.first);
+    }
+    return related;
+  }
+}
+
+class _RelatedProjectLink extends ConsumerWidget {
+  final Project project;
+
+  const _RelatedProjectLink({required this.project});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = ref.watch(stringsProvider);
+
+    return Semantics(
+      button: true,
+      label: strings.openProjectLabel(project.name),
+      child: InkWell(
+        onTap: () => openProject(context, project),
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: AppTheme.glassDecoration(
+            color: Colors.blueGrey,
+            opacity: 0.1,
+            borderRadius: 14,
+            showShadow: false,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FaIcon(categoryIcon(project.category),
+                  size: 16, color: categoryColor(project.category)),
+              const SizedBox(width: 10),
+              Text(
+                project.name,
+                style: AppTheme.lexendRegular(
+                  14,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ),
-        ],
+              const SizedBox(width: 8),
+              Icon(Icons.arrow_outward,
+                  size: 14, color: Colors.blue.shade300),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -578,12 +611,14 @@ class _LanguageBreakdown extends ConsumerWidget {
     final visible = entries.take(_maxVisible).toList();
     final othersSum =
         entries.skip(_maxVisible).fold<int>(0, (sum, e) => sum + e.value);
-    if (othersSum > 0) visible.add(MapEntry('Autres', othersSum));
+    final strings = ref.watch(stringsProvider);
+    if (othersSum > 0) visible.add(MapEntry(strings.detailOthers, othersSum));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('LANGAGES', style: AppTheme.labelSmall(color: Colors.grey)),
+        Text(strings.detailLanguages,
+            style: AppTheme.labelSmall(color: Colors.grey)),
         const SizedBox(height: 10),
         ClipRRect(
           borderRadius: BorderRadius.circular(6),

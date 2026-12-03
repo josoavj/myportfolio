@@ -30,7 +30,7 @@
       ]
     },
     {
-      "source": "/:file(index.html|flutter_bootstrap.js|flutter_service_worker.js|version.json|manifest.json|main.dart.js|main.dart.mjs|main.dart.wasm)",
+      "source": "/:file(index.html|flutter_bootstrap.js|flutter.js|flutter_service_worker.js|version.json|manifest.json|precache_manifest.json)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -39,11 +39,47 @@
       ]
     },
     {
-      "source": "/:path*.(webp|png|jpg|jpeg|svg|ico|woff2|ttf|otf)",
+      "source": "/canvaskit/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/icons/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.ico",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(main[.]dart[.].*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }

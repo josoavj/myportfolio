@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myportfolio/constants/app_constants.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/services/cv_download_service.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 
-class CVDownloadButton extends StatefulWidget {
+class CVDownloadButton extends ConsumerStatefulWidget {
   final VoidCallback? onError;
 
   const CVDownloadButton({
@@ -12,18 +14,18 @@ class CVDownloadButton extends StatefulWidget {
   });
 
   @override
-  State<CVDownloadButton> createState() => _CVDownloadButtonState();
+  ConsumerState<CVDownloadButton> createState() => _CVDownloadButtonState();
 }
 
-class _CVDownloadButtonState extends State<CVDownloadButton> {
+class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
   bool _isLoading = false;
   bool _isHovered = false;
 
   Future<void> _downloadCV() async {
     if (!CVDownloadService.isCVAvailable(AppConstants.cvUrl)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('CV non disponible pour le moment'),
+        SnackBar(
+          content: Text(ref.read(stringsProvider).cvUnavailable),
           backgroundColor: Colors.orange,
         ),
       );
@@ -40,8 +42,8 @@ class _CVDownloadButtonState extends State<CVDownloadButton> {
 
     if (!success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Erreur lors de l\'ouverture du CV'),
+        SnackBar(
+          content: Text(ref.read(stringsProvider).cvError),
           backgroundColor: Colors.red,
         ),
       );
@@ -80,7 +82,7 @@ class _CVDownloadButtonState extends State<CVDownloadButton> {
                   color: _isHovered ? Colors.blue.shade300 : Colors.white,
                 ),
           label: Text(
-            'Mon CV',
+            ref.watch(stringsProvider).cvButton,
             style: AppTheme.labelSmall(
               color: _isHovered ? Colors.blue.shade300 : Colors.white,
             ),

@@ -22,6 +22,9 @@ class ArchitectureItem {
   const ArchitectureItem({required this.label, required this.detail});
 }
 
+/// Catégorie d'un projet, indépendante de la langue d'affichage.
+enum ProjectCategory { mobile, desktop, web, backend, tools }
+
 class Project {
   final String name;
   final String description;
@@ -32,7 +35,7 @@ class Project {
   final List<String> features;
   final String detailedDescription;
   final String? pageUrl;
-  final String category; // Web, Mobile, Desktop, Backend, Tools
+  final ProjectCategory category;
 
   // --- Étude de cas (tous les champs sont optionnels : une section vide
   // n'est simplement pas affichée) ---

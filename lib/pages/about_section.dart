@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/services/github_provider.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 import 'package:myportfolio/widgets/section_title.dart';
@@ -13,6 +15,7 @@ class AboutSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isMobile = ResponsiveLayout.isMobile(context);
+    final strings = ref.watch(stringsProvider);
     final githubStatsAsync = ref.watch(githubStatsProvider);
 
     return Container(
@@ -25,13 +28,13 @@ class AboutSection extends ConsumerWidget {
           constraints: const BoxConstraints(maxWidth: 1200),
           child: Column(
             children: [
-              const SectionTitle(title: 'Qui suis-je ?'),
+              SectionTitle(title: strings.aboutTitle),
               const SizedBox(height: 60),
               // Texte de présentation en largeur
-              _buildProfileText(isMobile),
+              _buildProfileText(isMobile, strings),
               const SizedBox(height: 60),
               // Dashboard de métriques horizontal
-              _buildAchievementDashboard(isMobile, githubStatsAsync),
+              _buildAchievementDashboard(isMobile, githubStatsAsync, strings),
             ],
           ),
         ),
@@ -39,19 +42,14 @@ class AboutSection extends ConsumerWidget {
     );
   }
 
-  Widget _buildProfileText(bool isMobile) {
+  Widget _buildProfileText(bool isMobile, AppStrings strings) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: isMobile ? 0 : 40),
       child: Column(
         children: [
           Text(
-            'Je suis Josoa Vonjiniaina, développeur basé à Madagascar. J\'avance avec la volonté constante d\'apprendre et d\'innover. '
-            'Je me suis spécialisé dans l\'écosystème Flutter (apps mobiles & logiciels desktop) et les architectures backend. Je crée et façonne des solutions logicielles et applications complètes. '
-            '\n \n Ma priorité quand je développe ? Concevoir des interfaces soignées et intuitives, fluide et réactive avec une sécurité pensée dès la première ligne de code. '
-            'Mon objectif n\'est pas juste de livrer un produit qui marche aujourd\'hui, mais de bâtir une architecture propre et évolutive, capable d\'absorber la croissance de demain sans perdre en qualité. '
-            '\n \n Sur le point d\'achever mon Master II en Informatique & Télécommunications, je mets ce savoir-faire au service de projets ambitieux qu\'il s\'agisse de concevoir de nouvelles solutions de zéro ou d\'optimiser l\'existant pour offrir la meilleure expérience possible aux utilisateurs. '
-            'Mon engagement dans mon side project APEXNova Labs incarne cette vision à travers le développement collaboratif et l\'Open Source.',
+            strings.aboutProfile,
             style: AppTheme.bodyLarge().copyWith(height: 1.8, fontSize: 18),
             textAlign: TextAlign.center,
           ),
@@ -61,7 +59,7 @@ class AboutSection extends ConsumerWidget {
   }
 
   Widget _buildAchievementDashboard(
-      bool isMobile, AsyncValue githubStatsAsync) {
+      bool isMobile, AsyncValue githubStatsAsync, AppStrings strings) {
     return githubStatsAsync.when(
       data: (stats) {
         const int rank = 9;
@@ -82,24 +80,24 @@ class AboutSection extends ConsumerWidget {
                 _buildMetricCard(
                   icon: Icons.workspace_premium_rounded,
                   value: 'Top $rank',
-                  label: 'GitHub Madagascar',
-                  description: 'Parmi les plus actifs (Total contributions)',
+                  label: strings.aboutRankLabel,
+                  description: strings.aboutRankDescription,
                   color: Colors.amber,
                   width: cardWidth,
                 ),
                 _buildMetricCard(
                   icon: Icons.folder_special_rounded,
                   value: '$publicRepos',
-                  label: 'Projets Publics',
-                  description: 'Repositories sur GitHub',
+                  label: strings.aboutReposLabel,
+                  description: strings.aboutReposDescription,
                   color: Colors.blue,
                   width: cardWidth,
                 ),
                 _buildMetricCard(
                   icon: Icons.stacked_line_chart_rounded,
                   value: '$totalCommits',
-                  label: 'Total Contributions',
-                  description: 'Commits, PRs & Issues',
+                  label: strings.aboutCommitsLabel,
+                  description: strings.aboutCommitsDescription,
                   color: const Color(0xFF25D366),
                   width: cardWidth,
                 ),
@@ -109,7 +107,7 @@ class AboutSection extends ConsumerWidget {
         );
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) => const Text('Erreur stats GitHub'),
+      error: (err, stack) => Text(strings.githubStatsError),
     );
   }
 
