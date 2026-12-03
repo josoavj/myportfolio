@@ -4,14 +4,14 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 /// Couleur associée à une catégorie de projet.
 Color categoryColor(String category) {
   switch (category) {
-    case 'Mobile':
-    case 'Desktop':
+    case 'mobile':
+    case 'desktop':
       return Colors.blue;
-    case 'Web':
+    case 'web':
       return Colors.cyan;
-    case 'Backend':
+    case 'backend':
       return Colors.orange;
-    case 'Tools':
+    case 'tools':
       return Colors.teal;
     default:
       return Colors.grey;
@@ -21,17 +21,17 @@ Color categoryColor(String category) {
 /// Icône associée à une catégorie de projet.
 FaIconData categoryIcon(String category) {
   switch (category) {
-    case 'Mobile':
+    case 'mobile':
       return FontAwesomeIcons.mobileScreenButton;
-    case 'Desktop':
+    case 'desktop':
       return FontAwesomeIcons.desktop;
-    case 'Web':
+    case 'web':
       return FontAwesomeIcons.globe;
-    case 'Backend':
+    case 'backend':
       return FontAwesomeIcons.server;
-    case 'Tools':
+    case 'tools':
       return FontAwesomeIcons.screwdriverWrench;
-    case 'Tous':
+    case 'all':
       return FontAwesomeIcons.tableCells;
     default:
       return FontAwesomeIcons.cube;
