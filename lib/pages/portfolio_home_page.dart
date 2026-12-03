@@ -21,6 +21,10 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
   late AnimationController _controller;
   late ScrollController _scrollController;
 
+  /// Construit le contenu sous le héros au frame suivant : le navigateur
+  /// peint le premier écran sans attendre la mise en page des autres sections.
+  bool _isBodyReady = false;
+
   final Map<String, GlobalKey> _sectionKeys = {
     'Accueil': GlobalKey(),
     'À propos': GlobalKey(),
@@ -39,6 +43,9 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
       vsync: this,
     );
     _controller.forward();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _isBodyReady = true);
+    });
   }
 
   @override
@@ -114,7 +121,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
       color: color,
       child: AnimatedScrollSection(
         scrollController: _scrollController,
-        child: child,
+        child: _isBodyReady ? child : const SizedBox.shrink(),
       ),
     );
   }
