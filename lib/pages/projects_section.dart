@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myportfolio/models/project.dart';
 import 'package:myportfolio/constants/app_data.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/pages/all_projects_modal.dart';
 import 'package:myportfolio/services/github_provider.dart';
 import 'package:myportfolio/utils/animation_utils.dart';
@@ -19,9 +21,10 @@ class ProjectsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Étoiles réelles depuis l'API GitHub ; valeurs de app_data en repli.
+    final strings = ref.watch(stringsProvider);
     final liveStars =
         ref.watch(repoStarsProvider).asData?.value ?? const <String, int>{};
-    final projects = AppData.getProjects().map((p) {
+    final projects = AppData.of(ref.watch(languageProvider)).projects.map((p) {
       final stars = liveStars[p.repoName];
       return stars == null ? p : p.withStars(stars);
     }).toList();
@@ -40,7 +43,7 @@ class ProjectsSection extends ConsumerWidget {
           constraints: const BoxConstraints(maxWidth: 1200),
           child: Column(
             children: [
-              const SectionTitle(title: 'Mes Projets'),
+              SectionTitle(title: strings.projectsTitle),
               const SizedBox(height: 40),
               LayoutBuilder(
                 builder: (context, constraints) {
@@ -73,7 +76,7 @@ class ProjectsSection extends ConsumerWidget {
               ),
               if (hasMoreProjects) ...[
                 const SizedBox(height: 50),
-                _buildViewAllButton(context, projects),
+                _buildViewAllButton(context, projects, strings),
               ],
             ],
           ),
@@ -82,7 +85,8 @@ class ProjectsSection extends ConsumerWidget {
     );
   }
 
-  Widget _buildViewAllButton(BuildContext context, List<Project> projects) {
+  Widget _buildViewAllButton(
+      BuildContext context, List<Project> projects, AppStrings strings) {
     return Container(
       decoration: AppTheme.glassDecoration(
         color: Colors.blue,
@@ -124,7 +128,7 @@ class ProjectsSection extends ConsumerWidget {
           ),
         ),
         child: Text(
-          'Voir tous les projets',
+          strings.projectsViewAll,
           style: AppTheme.label(color: Colors.blue.shade300),
         ),
       ),
