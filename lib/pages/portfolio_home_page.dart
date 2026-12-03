@@ -25,14 +25,15 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
   /// peint le premier écran sans attendre la mise en page des autres sections.
   bool _isBodyReady = false;
 
-  final Map<String, GlobalKey> _sectionKeys = {
-    'Accueil': GlobalKey(),
-    'À propos': GlobalKey(),
-    'Parcours': GlobalKey(),
-    'Compétences': GlobalKey(),
-    'Projets': GlobalKey(),
-    'Contact': GlobalKey(),
-  };
+  /// Une clé par section, dans l'ordre des libellés de `AppStrings.sections`.
+  final List<GlobalKey> _sectionKeys = [
+    GlobalKey(), // Accueil
+    GlobalKey(), // À propos
+    GlobalKey(), // Parcours
+    GlobalKey(), // Compétences
+    GlobalKey(), // Projets
+    GlobalKey(), // Contact
+  ];
 
   @override
   void initState() {
@@ -69,25 +70,25 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
               controller: _scrollController,
               child: Column(
                 children: [
-                  HeaderSection(key: _sectionKeys['Accueil']),
+                  HeaderSection(key: _sectionKeys[0]),
                   _buildSection(
-                    key: _sectionKeys['À propos']!,
+                    key: _sectionKeys[1],
                     child: const AboutSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Parcours']!,
+                    key: _sectionKeys[2],
                     child: const JourneySection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Compétences']!,
+                    key: _sectionKeys[3],
                     child: const SkillsSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Projets']!,
+                    key: _sectionKeys[4],
                     child: const ProjectsSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys['Contact']!,
+                    key: _sectionKeys[5],
                     child: const ContactSection(),
                   ),
                   const FooterSection(),
