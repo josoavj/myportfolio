@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/models/project.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 import 'package:myportfolio/utils/category_style.dart';
 import 'package:myportfolio/utils/extensions.dart';
 
-class ProjectCard extends StatefulWidget {
+class ProjectCard extends ConsumerStatefulWidget {
   /// Hauteur fixe des cartes dans les grilles (accueil et « Tous les projets »).
   static const double cardExtent = 300;
 
@@ -21,10 +23,10 @@ class ProjectCard extends StatefulWidget {
   });
 
   @override
-  State<ProjectCard> createState() => _ProjectCardState();
+  ConsumerState<ProjectCard> createState() => _ProjectCardState();
 }
 
-class _ProjectCardState extends State<ProjectCard> {
+class _ProjectCardState extends ConsumerState<ProjectCard> {
   bool isHovered = false;
 
   @override
@@ -145,7 +147,7 @@ class _ProjectCardState extends State<ProjectCard> {
             FaIcon(categoryIcon(category), size: 10, color: color),
             const SizedBox(width: 6),
             Text(
-              category,
+              ref.watch(stringsProvider).categoryLabel(category),
               style: AppTheme.lexendRegular(
                 10,
                 color: color,
