@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:myportfolio/models/project.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 import 'package:myportfolio/utils/category_style.dart';
 
 /// Pastille de filtre par catégorie (utilisée dans « Tous les projets »).
 class CategoryChip extends StatelessWidget {
-  /// Identifiant de catégorie ("all" pour toutes les catégories).
-  final String category;
+  /// Catégorie filtrée, `null` pour toutes les catégories.
+  final ProjectCategory? category;
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
@@ -23,7 +24,7 @@ class CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = categoryColor(category);
+    final color = category == null ? Colors.grey : categoryColor(category!);
 
     return GestureDetector(
       onTap: onTap,
@@ -52,7 +53,9 @@ class CategoryChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             FaIcon(
-              categoryIcon(category),
+              category == null
+                  ? FontAwesomeIcons.tableCells
+                  : categoryIcon(category!),
               size: 14,
               color: isSelected ? color : Colors.white70,
             ),
