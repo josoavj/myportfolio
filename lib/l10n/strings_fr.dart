@@ -7,12 +7,46 @@ class FrStrings extends AppStrings {
   @override
   String get appTitle => 'Josoa Vonjiniaina - Portfolio';
 
+  // Héros
   @override
   String get heroGreeting => 'Hello, je suis';
 
   @override
   String get cvButton => 'Mon CV';
 
+  @override
+  String get cvUnavailable => 'CV non disponible pour le moment';
+
+  @override
+  String get cvError => 'Erreur lors de l\'ouverture du CV';
+
+  // Navigation
+  @override
+  String get menuLabel => 'Menu';
+
+  @override
+  String get openMenuLabel => 'Ouvrir le menu';
+
+  @override
+  String get closeMenuLabel => 'Fermer le menu';
+
+  @override
+  String get backToTopLabel => 'Retour en haut de la page';
+
+  @override
+  String get navHeader => 'NAVIGATION';
+
+  @override
+  List<String> get sections => const [
+        'Accueil',
+        'À propos',
+        'Parcours',
+        'Compétences',
+        'Projets',
+        'Contact',
+      ];
+
+  // À propos
   @override
   String get aboutTitle => 'Qui suis-je ?';
 
@@ -46,4 +80,283 @@ class FrStrings extends AppStrings {
 
   @override
   String get githubStatsError => 'Erreur stats GitHub';
+
+  // Parcours
+  @override
+  String get journeyTitle => 'Parcours';
+
+  @override
+  String get journeyProfessional => 'Professionnel';
+
+  @override
+  String get journeyAcademic => 'Académique';
+
+  @override
+  String get timelineShowDetails => 'Voir les détails';
+
+  @override
+  String get timelineHideDetails => 'Masquer les détails';
+
+  @override
+  String get timelineThesis => 'MÉMOIRE';
+
+  @override
+  String get timelineRelatedProjects => 'PROJETS LIÉS';
+
+  @override
+  String timelineStatus(String id) => switch (id) {
+        'ongoing' => 'En cours',
+        'completed' => 'Terminé',
+        'obtained' => 'Obtenu',
+        'continuous' => 'En continu',
+        _ => id,
+      };
+
+  @override
+  String openProjectLabel(String name) => 'Ouvrir le projet $name';
+
+  // Compétences
+  @override
+  String get skillsTitle => 'Expertise Technique';
+
+  @override
+  String get skillsStatProjects => 'Projets Majeurs';
+
+  @override
+  String get skillsStatYears => 'Années de Code';
+
+  @override
+  String get skillsStatSideProject => 'Side project';
+
+  @override
+  String get skillsGithubTitle => 'Activité Open Source';
+
+  @override
+  String get skillsGithubSubtitle =>
+      'Suivi en temps réel de mes contributions GitHub';
+
+  // Projets
+  @override
+  String get projectsTitle => 'Mes Projets';
+
+  @override
+  String get projectsViewAll => 'Voir tous les projets';
+
+  @override
+  String allProjectsTitle(int count) => 'Tous les projets ($count)';
+
+  @override
+  String get projectsEmpty => 'Aucun projet trouvé';
+
+  @override
+  String get categoryAll => 'Tous';
+
+  @override
+  String categoryLabel(String id) => switch (id) {
+        'mobile' => 'Mobile',
+        'desktop' => 'Desktop',
+        'web' => 'Web',
+        'backend' => 'Backend',
+        'tools' => 'Outils',
+        _ => id,
+      };
+
+  // Contact
+  @override
+  String get contactTitle => 'Contactez-moi';
+
+  @override
+  String get contactIntro => 'Je suis ouvert aux collaborations et discussions !';
+
+  @override
+  String get contactFormTitle => 'Envoyez-moi un message';
+
+  @override
+  String get contactFieldName => 'Nom';
+
+  @override
+  String get contactFieldEmail => 'Email';
+
+  @override
+  String get contactFieldMessage => 'Message';
+
+  @override
+  String get contactValidationName => 'Indiquez votre nom';
+
+  @override
+  String get contactValidationEmail =>
+      'Indiquez une adresse email valide';
+
+  @override
+  String get contactValidationMessage =>
+      'Votre message est un peu court (10 caractères minimum)';
+
+  @override
+  String get contactMailHint =>
+      'Votre application de messagerie s\'ouvrira avec le message prêt à envoyer.';
+
+  @override
+  String get contactSendButton => 'Envoyer le message';
+
+  @override
+  String get contactEmailCopied => 'Adresse email copiée';
+
+  @override
+  String get contactOpeningMail =>
+      'Ouverture de votre application de messagerie…';
+
+  @override
+  String get contactCopyEmail => 'Copier l\'adresse email';
+
+  @override
+  String get contactWhatsAppSubtitle => 'Message direct';
+
+  @override
+  String get contactLinkedInSubtitle => 'Réseau professionnel';
+
+  @override
+  String get contactSideProject => 'Side project · APEXNova Labs';
+
+  @override
+  String contactMailSubject(String name) => 'Contact Portfolio - $name';
+
+  @override
+  String contactMailBody({
+    required String name,
+    required String email,
+    required String message,
+  }) =>
+      'Nom: $name\nEmail: $email\n\nMessage:\n$message';
+
+  // Pied de page
+  @override
+  String get footerCopyright =>
+      '© 2025 Josoa Vonjiniaina. Tous droits réservés.';
+
+  @override
+  String get footerBuiltWith => 'Développé avec Flutter';
+
+  // Statistiques GitHub
+  @override
+  String get githubLoading => 'Chargement des stats GitHub...';
+
+  @override
+  String get githubLoadError => 'Impossible de charger les stats GitHub';
+
+  @override
+  String get githubDashboardTitle => 'Tableau de bord GitHub';
+
+  @override
+  String githubUpdated(String date) => 'Mis à jour $date';
+
+  @override
+  String get githubView => 'Consulter';
+
+  @override
+  String get githubTotal => 'Total';
+
+  @override
+  String get githubThisYear => 'Cette Année';
+
+  @override
+  String get githubStars => 'Stars';
+
+  @override
+  String get githubFollowers => 'Followers';
+
+  @override
+  String get githubAveragePerDay => 'Avg/jour';
+
+  @override
+  String get githubContributionsByYear => 'Contributions par Année';
+
+  @override
+  String githubContributionTooltip(String year, int contributions) =>
+      '$year\n$contributions contributions';
+
+  @override
+  String get githubPopularRepos => 'Repos Populaires';
+
+  @override
+  String get githubTopLanguages => 'Langages Principaux';
+
+  @override
+  String get timeJustNow => 'à l\'instant';
+
+  @override
+  String timeMinutesAgo(int minutes) => 'il y a ${minutes}m';
+
+  @override
+  String timeHoursAgo(int hours) => 'il y a ${hours}h';
+
+  @override
+  String timeDaysAgo(int days) => 'il y a ${days}j';
+
+  @override
+  String formatDate(DateTime date) =>
+      'le ${date.day}/${date.month}/${date.year}';
+
+  // Page détail projet
+  @override
+  String get backLabel => 'Retour';
+
+  @override
+  String get detailContext => 'Contexte et objectif';
+
+  @override
+  String get detailSolution => 'Solution';
+
+  @override
+  String get detailArchitecture => 'Architecture';
+
+  @override
+  String get detailAbout => 'À propos';
+
+  @override
+  String get detailFeatures => 'Fonctionnalités';
+
+  @override
+  String get detailChallenges => 'Défis techniques';
+
+  @override
+  String get detailFigures => 'Chiffres clés';
+
+  @override
+  String get detailRoadmap => 'À venir';
+
+  @override
+  String get detailLearnings => 'Ce que j\'ai appris';
+
+  @override
+  String get detailStack => 'Stack technique';
+
+  @override
+  String get detailSourceCode => 'Code source';
+
+  @override
+  String get detailDemo => 'Démo';
+
+  @override
+  String get detailWebsite => 'Site officielle';
+
+  @override
+  String get detailDocs => 'Documentation';
+
+  @override
+  String get detailRole => 'Rôle';
+
+  @override
+  String get detailPeriod => 'Période';
+
+  @override
+  String get detailOrigin => 'Contexte';
+
+  @override
+  String get detailRelatedProjects => 'Projets liés';
+
+  @override
+  String get detailLanguages => 'LANGAGES';
+
+  @override
+  String get detailOthers => 'Autres';
 }
