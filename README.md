@@ -12,6 +12,10 @@ Web, Android, et Linux, à partir d'une seule base de code.
 
 Flutter, Dart, Riverpod, API GitHub. Site Web sur Vercel, fonction serverless (statistiques GitHub) sur Netlify.
 
+## Conventions de rédaction
+
+- Pas de tiret cadratin (`—`) dans les textes affichés : préférer les parenthèses, la virgule ou les deux-points.
+
 ## Déploiement
 
 Vercel publie le build pré-compilé du dossier `releases/current` (voir `vercel.json`), sans étape de build côté hébergeur. Netlify n'héberge que la fonction serverless `netlify/functions/github-stats.js` (voir `netlify.toml`) et ne publie pas le site Web.
