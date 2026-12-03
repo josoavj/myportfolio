@@ -1,4 +1,7 @@
+import 'package:myportfolio/constants/home_section.dart';
 import 'package:myportfolio/l10n/strings_fr.dart';
+import 'package:myportfolio/models/project.dart';
+import 'package:myportfolio/models/timeline_entry.dart';
 
 /// Traductions disponibles. Les textes non redéfinis gardent le français
 /// tant que la section correspondante n'est pas traduite.
@@ -35,14 +38,14 @@ class EnStrings extends FrStrings {
   String get navHeader => 'NAVIGATION';
 
   @override
-  List<String> get sections => const [
-        'Home',
-        'About',
-        'Journey',
-        'Skills',
-        'Projects',
-        'Contact',
-      ];
+  String sectionLabel(HomeSection section) => switch (section) {
+        HomeSection.home => 'Home',
+        HomeSection.about => 'About',
+        HomeSection.journey => 'Journey',
+        HomeSection.skills => 'Skills',
+        HomeSection.projects => 'Projects',
+        HomeSection.contact => 'Contact',
+      };
 
   // À propos
   @override
@@ -96,12 +99,11 @@ class EnStrings extends FrStrings {
   String get timelineRelatedProjects => 'RELATED PROJECTS';
 
   @override
-  String timelineStatus(String id) => switch (id) {
-        'ongoing' => 'Ongoing',
-        'completed' => 'Completed',
-        'obtained' => 'Obtained',
-        'continuous' => 'Continuous',
-        _ => id,
+  String timelineStatus(TimelineStatus status) => switch (status) {
+        TimelineStatus.ongoing => 'Ongoing',
+        TimelineStatus.completed => 'Completed',
+        TimelineStatus.obtained => 'Obtained',
+        TimelineStatus.continuous => 'Continuous',
       };
 
   @override
@@ -144,13 +146,12 @@ class EnStrings extends FrStrings {
   String get categoryAll => 'All';
 
   @override
-  String categoryLabel(String id) => switch (id) {
-        'mobile' => 'Mobile',
-        'desktop' => 'Desktop',
-        'web' => 'Web',
-        'backend' => 'Backend',
-        'tools' => 'Tools',
-        _ => id,
+  String categoryLabel(ProjectCategory category) => switch (category) {
+        ProjectCategory.mobile => 'Mobile',
+        ProjectCategory.desktop => 'Desktop',
+        ProjectCategory.web => 'Web',
+        ProjectCategory.backend => 'Backend',
+        ProjectCategory.tools => 'Tools',
       };
 
   // Contact
@@ -229,9 +230,6 @@ class EnStrings extends FrStrings {
   // Statistiques GitHub
   @override
   String get githubLoading => 'Loading GitHub stats...';
-
-  @override
-  String get githubLoadError => 'Could not load GitHub stats';
 
   @override
   String get githubDashboardTitle => 'GitHub dashboard';
