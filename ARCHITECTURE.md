@@ -14,7 +14,7 @@ service en couche données.
 | `config/` | Configuration locale non versionnée de façon sensible |
 | `constants/` | Couleurs, URLs, durées et contenu du portfolio, un jeu de données par langue (`app_data_fr.dart`, `app_data_en.dart`) derrière `AppData.of()` |
 | `l10n/` | Contrat des textes, implémentations FR/EN, langue courante et providers |
-| `models/` | Modèles de données (`Project`, `Skill`, `TimelineEntry`, `GitHubStats`) |
+| `models/` | Modèles de données (`Project`, `Skill`, `TimelineEntry`, `GitHubStats`) et les énumérations neutres `ProjectCategory` / `TimelineStatus` |
 | `pages/` | Sections de la page d'accueil et page de détail projet (couche présentation) |
 | `services/` | Accès aux systèmes externes : API GitHub, cache, lanceur d'URL, préférence de langue |
 | `utils/` | Thème, animations, styles de catégorie et de langage |
@@ -44,11 +44,17 @@ service en couche données.
   données, même structure, textes traduits.
 - `constants/app_data.dart` : `AppData.of(AppLanguage)` choisit le jeu de
   données ; les pages le lisent avec la langue courante.
-- Les catégories de projets (`mobile`, `desktop`, `web`, `backend`, `tools`) et
-  les statuts de parcours (`ongoing`, `completed`, `obtained`, `continuous`)
-  sont des ids, traduits à l'affichage par `AppStrings`.
+- Les catégories de projets (`ProjectCategory`) et les statuts de parcours
+  (`TimelineStatus`) sont des énumérations de `models/`, traduites à
+  l'affichage par `AppStrings`.
+- `constants/home_section.dart` : `HomeSection` énumère les sections dans
+  l'ordre d'affichage ; `AppStrings.sectionLabel` les nomme et
+  `PortfolioHomePage` y associe une ancre par section.
 
 ## Recent structural changes
+
+- 2026-12-03 · added `lib/constants/home_section.dart` · lists the home sections in display order, shared by the anchors, the top bar and the labels
+- 2026-12-03 · added `ProjectCategory` in `lib/models/project.dart` and `TimelineStatus` in `lib/models/timeline_entry.dart` · replace display ids so labels are checked by the compiler
 
 - 2026-12-03 · added `lib/constants/portfolio_data.dart`, `lib/constants/app_data_fr.dart`, `lib/constants/app_data_en.dart` · hold the content contract and one dataset per language, `AppData` becomes a facade
 - 2026-12-03 · changed `lib/widgets/top_bar.dart` · takes an ordered list of section keys, labels come from `AppStrings.sections`
