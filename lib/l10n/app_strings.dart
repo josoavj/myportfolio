@@ -11,6 +11,16 @@ abstract class AppStrings {
   // Héros
   String get heroGreeting;
   String get cvButton;
+  String get cvUnavailable;
+  String get cvError;
+
+  // Navigation
+  String get menuLabel;
+  String get openMenuLabel;
+  String get closeMenuLabel;
+  String get backToTopLabel;
+  String get navHeader;
+  List<String> get sections;
 
   // À propos
   String get aboutTitle;
@@ -22,4 +32,104 @@ abstract class AppStrings {
   String get aboutCommitsLabel;
   String get aboutCommitsDescription;
   String get githubStatsError;
+
+  // Parcours
+  String get journeyTitle;
+  String get journeyProfessional;
+  String get journeyAcademic;
+  String get timelineShowDetails;
+  String get timelineHideDetails;
+  String get timelineThesis;
+  String get timelineRelatedProjects;
+  String timelineStatus(String id);
+  String openProjectLabel(String name);
+
+  // Compétences
+  String get skillsTitle;
+  String get skillsStatProjects;
+  String get skillsStatYears;
+  String get skillsStatSideProject;
+  String get skillsGithubTitle;
+  String get skillsGithubSubtitle;
+
+  // Projets
+  String get projectsTitle;
+  String get projectsViewAll;
+  String allProjectsTitle(int count);
+  String get projectsEmpty;
+  String get categoryAll;
+  String categoryLabel(String id);
+
+  // Contact
+  String get contactTitle;
+  String get contactIntro;
+  String get contactFormTitle;
+  String get contactFieldName;
+  String get contactFieldEmail;
+  String get contactFieldMessage;
+  String get contactValidationName;
+  String get contactValidationEmail;
+  String get contactValidationMessage;
+  String get contactMailHint;
+  String get contactSendButton;
+  String get contactEmailCopied;
+  String get contactOpeningMail;
+  String get contactCopyEmail;
+  String get contactWhatsAppSubtitle;
+  String get contactLinkedInSubtitle;
+  String get contactSideProject;
+  String contactMailSubject(String name);
+  String contactMailBody({
+    required String name,
+    required String email,
+    required String message,
+  });
+
+  // Pied de page
+  String get footerCopyright;
+  String get footerBuiltWith;
+
+  // Statistiques GitHub
+  String get githubLoading;
+  String get githubLoadError;
+  String get githubDashboardTitle;
+  String githubUpdated(String date);
+  String get githubView;
+  String get githubTotal;
+  String get githubThisYear;
+  String get githubStars;
+  String get githubFollowers;
+  String get githubAveragePerDay;
+  String get githubContributionsByYear;
+  String githubContributionTooltip(String year, int contributions);
+  String get githubPopularRepos;
+  String get githubTopLanguages;
+  String get timeJustNow;
+  String timeMinutesAgo(int minutes);
+  String timeHoursAgo(int hours);
+  String timeDaysAgo(int days);
+  String formatDate(DateTime date);
+
+  // Page détail projet
+  String get backLabel;
+  String get detailContext;
+  String get detailSolution;
+  String get detailArchitecture;
+  String get detailAbout;
+  String get detailFeatures;
+  String get detailChallenges;
+  String get detailFigures;
+  String get detailRoadmap;
+  String get detailLearnings;
+  String get detailStack;
+  String get detailSourceCode;
+  String get detailDemo;
+  String get detailWebsite;
+  String get detailDocs;
+  String get detailRole;
+  String get detailPeriod;
+  String get detailOrigin;
+  String get detailRelatedProjects;
+  String get detailLanguages;
+  String get detailOthers;
 }
