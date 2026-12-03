@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/models/project.dart';
 import 'package:myportfolio/utils/animation_utils.dart';
 import 'package:myportfolio/utils/project_navigation.dart';
@@ -6,7 +8,7 @@ import 'package:myportfolio/widgets/category_chip.dart';
 import 'package:myportfolio/widgets/project_card.dart';
 import '../utils/app_theme.dart';
 
-class AllProjectsModal extends StatefulWidget {
+class AllProjectsModal extends ConsumerStatefulWidget {
   final List<Project> projects;
   final int initialDisplayCount;
 
@@ -17,29 +19,31 @@ class AllProjectsModal extends StatefulWidget {
   });
 
   @override
-  State<AllProjectsModal> createState() => _AllProjectsModalState();
+  ConsumerState<AllProjectsModal> createState() => _AllProjectsModalState();
 }
 
-class _AllProjectsModalState extends State<AllProjectsModal> {
-  String selectedCategory = 'Tous';
+class _AllProjectsModalState extends ConsumerState<AllProjectsModal> {
+  /// null : toutes les catégories.
+  String? selectedCategory;
 
-  List<String> get categories {
-    final cats = {'Tous', ...widget.projects.map((p) => p.category)};
-    return cats.toList();
-  }
+  List<String?> get categories => [
+        null,
+        ...{for (final p in widget.projects) p.category},
+      ];
 
   List<Project> get filteredProjects {
-    if (selectedCategory == 'Tous') {
-      return widget.projects;
-    }
-    return widget.projects
-        .where((p) => p.category == selectedCategory)
-        .toList();
+    final category = selectedCategory;
+    if (category == null) return widget.projects;
+    return widget.projects.where((p) => p.category == category).toList();
   }
 
-  Widget _buildChip(String category, {required double fontSize}) {
+  Widget _buildChip(String? category, {required double fontSize}) {
+    final strings = ref.watch(stringsProvider);
     return CategoryChip(
-      category: category,
+      category: category ?? 'all',
+      label: category == null
+          ? strings.categoryAll
+          : strings.categoryLabel(category),
       isSelected: selectedCategory == category,
       fontSize: fontSize,
       onTap: () => setState(() => selectedCategory = category),
@@ -48,6 +52,7 @@ class _AllProjectsModalState extends State<AllProjectsModal> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = ref.watch(stringsProvider);
     final isSmall = MediaQuery.of(context).size.width < 600;
     final isMobile = MediaQuery.of(context).size.width < 900;
     final projects = filteredProjects;
@@ -69,7 +74,7 @@ class _AllProjectsModalState extends State<AllProjectsModal> {
               children: [
                 Expanded(
                   child: Text(
-                    'Tous les projets (${projects.length})',
+                    strings.allProjectsTitle(projects.length),
                     style: AppTheme.lexendRegular(
                       isSmall ? 20 : 28,
                       fontWeight: FontWeight.bold,
@@ -127,7 +132,7 @@ class _AllProjectsModalState extends State<AllProjectsModal> {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Aucun projet trouvé',
+                            strings.projectsEmpty,
                             style: AppTheme.lexendRegular(
                               18,
                               color: Colors.grey.withValues(alpha: 0.7),
