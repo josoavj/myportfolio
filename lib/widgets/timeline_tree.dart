@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myportfolio/constants/app_constants.dart';
 import 'package:myportfolio/constants/app_data.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
 import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/models/project.dart';
 import 'package:myportfolio/models/timeline_entry.dart';
@@ -276,9 +277,13 @@ class _TimelineCard extends ConsumerStatefulWidget {
 class _TimelineCardState extends ConsumerState<_TimelineCard> {
   late bool _expanded = widget.initiallyExpanded;
 
+  /// Le `build` s'abonne à la langue : cette lecture profite du rebuild.
+  AppStrings get _strings => ref.read(stringsProvider);
+
   @override
   Widget build(BuildContext context) {
-    final strings = ref.watch(stringsProvider);
+    ref.watch(stringsProvider);
+    final strings = _strings;
     final entry = widget.entry;
     final color = widget.color;
     final isOngoingStatus = entry.isOngoing;
@@ -299,9 +304,8 @@ class _TimelineCardState extends ConsumerState<_TimelineCard> {
             runSpacing: 8,
             children: [
               _Chip(label: entry.badge, color: color, icon: entry.icon),
-              if (entry.status != null)
-                _Chip(
-                  label: strings.timelineStatus(entry.status!),
+              _Chip(
+                  label: strings.timelineStatus(entry.status),
                   color: isOngoingStatus ? Colors.amber : Colors.green,
                 ),
               if (widget.showPeriod && entry.duration != null)
@@ -358,8 +362,8 @@ class _TimelineCardState extends ConsumerState<_TimelineCard> {
       button: true,
       expanded: _expanded,
       label: _expanded ?
-          ref.watch(stringsProvider).timelineHideDetails :
-          ref.watch(stringsProvider).timelineShowDetails,
+          _strings.timelineHideDetails :
+          _strings.timelineShowDetails,
       child: InkWell(
         onTap: () => setState(() => _expanded = !_expanded),
         borderRadius: BorderRadius.circular(8),
@@ -370,8 +374,8 @@ class _TimelineCardState extends ConsumerState<_TimelineCard> {
             children: [
               Text(
                 _expanded
-                    ? ref.watch(stringsProvider).timelineHideDetails
-                    : ref.watch(stringsProvider).timelineShowDetails,
+                    ? _strings.timelineHideDetails
+                    : _strings.timelineShowDetails,
                 style: AppTheme.lexendRegular(
                   13,
                   color: Colors.blue.shade300,
@@ -413,7 +417,7 @@ class _TimelineCardState extends ConsumerState<_TimelineCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(ref.watch(stringsProvider).timelineThesis,
+                  Text(_strings.timelineThesis,
                       style: AppTheme.labelSmall(color: color)),
                   const SizedBox(height: 6),
                   Text(
@@ -467,7 +471,7 @@ class _TimelineCardState extends ConsumerState<_TimelineCard> {
           ],
           if (entry.relatedProjects.isNotEmpty) ...[
             const SizedBox(height: 16),
-            Text(ref.watch(stringsProvider).timelineRelatedProjects,
+            Text(_strings.timelineRelatedProjects,
                 style: AppTheme.labelSmall(color: Colors.grey)),
             const SizedBox(height: 8),
             Wrap(
@@ -500,7 +504,7 @@ class _TimelineCardState extends ConsumerState<_TimelineCard> {
     final found = project;
     return Semantics(
       button: true,
-      label: ref.watch(stringsProvider).openProjectLabel(found.name),
+      label: _strings.openProjectLabel(found.name),
       child: InkWell(
         onTap: () => openProject(context, found),
         borderRadius: BorderRadius.circular(20),
