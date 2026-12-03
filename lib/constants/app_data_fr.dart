@@ -17,8 +17,7 @@ class FrPortfolioData implements PortfolioData {
         location: 'Antananarivo, Madagascar',
         period: 'Depuis 2023',
         badge: 'Side project',
-        status: 'ongoing',
-        isOngoing: true,
+        status: TimelineStatus.ongoing,
         icon: Icons.rocket_launch_outlined,
         summary:
             'Side project mené en parallèle de mes études, en dehors de tout cadre salarié : développement de plateformes ERP et CRM, et d\'autres plateformes'
@@ -42,7 +41,7 @@ class FrPortfolioData implements PortfolioData {
         period: '2024',
         duration: '3 mois',
         badge: 'Stage',
-        status: 'completed',
+        status: TimelineStatus.completed,
         icon: Icons.business_center_outlined,
         summary:
             'Stage de développement d\'un système complet de monitoring et collecte de données de journaux Fortinet. '
@@ -82,7 +81,7 @@ class FrPortfolioData implements PortfolioData {
         location: 'Madagascar',
         period: '2021 - 2026',
         badge: 'Projets',
-        status: 'completed',
+        status: TimelineStatus.completed,
         icon: Icons.storage_outlined,
         summary:
             'Développement de solutions complètes full stack incluant applications mobiles, '
@@ -120,8 +119,7 @@ class FrPortfolioData implements PortfolioData {
         location: 'Antananarivo, Madagascar',
         period: '2024 - En cours',
         badge: 'Master',
-        status: 'ongoing',
-        isOngoing: true,
+        status: TimelineStatus.ongoing,
         icon: Icons.school_outlined,
         summary:
             'Diplôme en Informatique et Télécommunication en cours de préparation à l\'Institut Supérieur Polytechnique de Madagascar.',
@@ -137,7 +135,7 @@ class FrPortfolioData implements PortfolioData {
           location: 'Antananarivo, Madagascar',
           period: '2023 - 2024',
           badge: 'Master',
-          status: 'completed',
+          status: TimelineStatus.completed,
           icon: Icons.school_outlined,
           summary:
               'Approfondissement en développement logiciel, réseaux et cybersécurité. '
@@ -151,7 +149,7 @@ class FrPortfolioData implements PortfolioData {
         location: 'Antananarivo, Madagascar',
         period: '2020 - 2023',
         badge: 'Licence',
-        status: 'obtained',
+        status: TimelineStatus.obtained,
         icon: Icons.workspace_premium_outlined,
         summary:
             'Formation en développement Web, le POO, les algorithmes et bases de données relationnels comme MySQL.',
@@ -168,8 +166,7 @@ class FrPortfolioData implements PortfolioData {
         location: 'En ligne',
         period: '2021 - Présent',
         badge: 'Autodidacte',
-        status: 'continuous',
-        isOngoing: true,
+        status: TimelineStatus.continuous,
         icon: Icons.menu_book_outlined,
         summary:
             'Apprentissage autodidacte du développement d\'applications (Flutter), de Python, '
@@ -201,7 +198,7 @@ class FrPortfolioData implements PortfolioData {
     return [
       Project(
         name: 'MagicMirror',
-        category: 'mobile',
+        category: ProjectCategory.mobile,
         description:
             'Miroir intelligent modulaire : caméra temps réel, météo, agenda et suggestions de tenues par IA selon la morphologie et le contexte du jour',
         language: 'Dart',
@@ -273,7 +270,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'segma',
-        category: 'desktop',
+        category: ProjectCategory.desktop,
         description:
             'Logiciel de segmentation d\'images utilisant Meta SAM 3 et une interface intuitive',
         language: 'Dart',
@@ -301,7 +298,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'Planificator',
-        category: 'desktop',
+        category: ProjectCategory.desktop,
         description:
             'Application desktop pour l\'organisation et gestion des plannings d\'interventions, accompagné d\'un suivi sur la facturation.',
         language: 'Dart',
@@ -324,7 +321,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'sfiDashMonitoring',
-        category: 'web',
+        category: ProjectCategory.web,
         description:
             'Plateforme de monitoring trafic réseau pour visualiser et suivre les données Fortigate depuis Elasticsearch',
         language: 'JavaScript',
@@ -396,7 +393,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'Levelmind',
-        category: 'mobile',
+        category: ProjectCategory.mobile,
         description:
             'Application mobile e-learning innovante conçue pour centraliser les ressources pédagogiques et faciliter la communication académique',
         language: 'Dart',
@@ -459,7 +456,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'mlOutfitSuggestion',
-        category: 'backend',
+        category: ProjectCategory.backend,
         description:
             'API de recommandation de tenues pour MagicMirror : moteur hybride (ontologie OWL, RAG ChromaDB, Random Forest) selon profil, météo et agenda',
         language: 'Python',
@@ -531,7 +528,7 @@ class FrPortfolioData implements PortfolioData {
       // Projets secondaires
       Project(
         name: 'elasticsearch-nodejs-server',
-        category: 'backend',
+        category: ProjectCategory.backend,
         description:
             'Serveur Node.js/Express et client React pour filtrer, rechercher et explorer les journaux syslog (Fortinet) avec Elasticsearch',
         language: 'JavaScript',
@@ -561,7 +558,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'myportfolio',
-        category: 'mobile',
+        category: ProjectCategory.mobile,
         description: 'Portfolio multiplateforme développé en Flutter',
         language: 'Dart',
         stars: 9,
@@ -587,7 +584,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'Prospectius',
-        category: 'desktop',
+        category: ProjectCategory.desktop,
         description:
             'Plateforme CRM complète pour la gestion de prospects et clients',
         language: 'Dart',
@@ -616,7 +613,7 @@ class FrPortfolioData implements PortfolioData {
       ),
       Project(
         name: 'elasticsearch-config',
-        category: 'tools',
+        category: ProjectCategory.tools,
         description:
             'Configuration et optimisation de l\'Elastic Stack (ELK 8.14+) pour serveurs Ubuntu',
         language: 'Markdown',
