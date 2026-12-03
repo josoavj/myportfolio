@@ -20,7 +20,8 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 # Forcer un nouveau build propre
 echo "Lancement du build WASM (suppression API obsolètes + boost performance)..."
 flutter clean
-flutter build web --release --wasm --base-href "/" --tree-shake-icons
+flutter build web --release --wasm --base-href "/" --tree-shake-icons \
+  --no-web-resources-cdn --web-content-hash
 
 # Restaure les glyphes Font Awesome retirés par le tree-shaking
 # (prérequis : pip install fonttools ; PYTHON_BIN=... pour choisir l'interpréteur)
