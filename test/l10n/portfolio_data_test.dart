@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:myportfolio/constants/app_data_en.dart';
 import 'package:myportfolio/constants/app_data_fr.dart';
+import 'package:myportfolio/models/project.dart';
+import 'package:myportfolio/models/timeline_entry.dart';
 
 void main() {
   const french = FrPortfolioData();
@@ -14,21 +16,21 @@ void main() {
   });
 
   test('both languages describe the same journey entries', () {
-    expect(english.professionalTimeline.length,
-        french.professionalTimeline.length);
-    expect(english.academicTimeline.length, french.academicTimeline.length);
+    // Les intitulés sont traduits : on compare le nombre d'étapes et leurs
+    // statuts, qui doivent rester alignés.
+    expect(english.professionalTimeline.map((e) => e.status),
+        french.professionalTimeline.map((e) => e.status));
+    expect(english.academicTimeline.map((e) => e.status),
+        french.academicTimeline.map((e) => e.status));
   });
 
-  test('project categories are language independent ids', () {
-    const ids = {'mobile', 'desktop', 'web', 'backend', 'tools'};
+  test('project categories are typed', () {
     for (final project in [...french.projects, ...english.projects]) {
-      expect(ids, contains(project.category),
-          reason: '${project.name} has category "${project.category}"');
+      expect(project.category, isA<ProjectCategory>());
     }
   });
 
-  test('journey statuses are language independent ids', () {
-    const ids = {'ongoing', 'completed', 'obtained', 'continuous'};
+  test('journey statuses are typed', () {
     final entries = [
       ...french.professionalTimeline,
       ...french.academicTimeline,
@@ -36,9 +38,26 @@ void main() {
       ...english.academicTimeline,
     ];
     for (final entry in entries) {
-      final status = entry.status;
-      expect(status, isNotNull);
-      expect(ids, contains(status), reason: '${entry.title}: "$status"');
+      expect(entry.status, isA<TimelineStatus>(),
+          reason: entry.title);
+    }
+  });
+
+  test('language independent fields match between both datasets', () {
+    for (var i = 0; i < french.projects.length; i++) {
+      final fr = french.projects[i];
+      final en = english.projects[i];
+
+      expect(en.url, fr.url, reason: fr.name);
+      expect(en.pageUrl, fr.pageUrl, reason: fr.name);
+      expect(en.demoUrl, fr.demoUrl, reason: fr.name);
+      expect(en.docsUrl, fr.docsUrl, reason: fr.name);
+      expect(en.language, fr.language, reason: fr.name);
+      expect(en.stars, fr.stars, reason: fr.name);
+      expect(en.category, fr.category, reason: fr.name);
+      expect(en.technologies, fr.technologies, reason: fr.name);
+      expect(en.relatedProjects, fr.relatedProjects, reason: fr.name);
+      expect(en.screenshots, fr.screenshots, reason: fr.name);
     }
   });
 
