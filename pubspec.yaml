@@ -2,7 +2,7 @@ name: myportfolio
 description: Portfolio de Josoa Vonjiniaina - Full Stack Developer, spécialisé en Flutter, Linux et sécurité.
 publish_to: 'none'
 
-version: 2.0.0+1
+version: 3.0.0+1
 
 environment:
   sdk: '>=3.1.0 <4.0.0'
