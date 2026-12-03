@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myportfolio/constants/app_constants.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 
 /// Barre du haut flottante et centrée :
@@ -8,7 +10,7 @@ import 'package:myportfolio/utils/app_theme.dart';
 /// - Bouton « Menu » épuré à droite
 /// - Le tout contenu dans un bloc rectangulaire aux coins arrondis
 /// - Popup de navigation qui s'affiche sous la barre (aligné à droite sur desktop, centré sur mobile)
-class TopBar extends StatefulWidget {
+class TopBar extends ConsumerStatefulWidget {
   final Map<String, GlobalKey> sections;
   final ScrollController scrollController;
 
@@ -19,10 +21,10 @@ class TopBar extends StatefulWidget {
   });
 
   @override
-  State<TopBar> createState() => _TopBarState();
+  ConsumerState<TopBar> createState() => _TopBarState();
 }
 
-class _TopBarState extends State<TopBar> {
+class _TopBarState extends ConsumerState<TopBar> {
   bool _scrolled = false;
 
   @override
@@ -158,6 +160,8 @@ class _TopBarState extends State<TopBar> {
                   children: [
                     _buildLogo(),
                     const Spacer(),
+                    _buildLanguageSwitch(),
+                    const SizedBox(width: 10),
                     _buildMenuButton(),
                   ],
                 ),
@@ -188,6 +192,31 @@ class _TopBarState extends State<TopBar> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildLanguageSwitch() {
+    final currentLanguage = ref.watch(languageProvider);
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final language in AppLanguage.values)
+            _LanguageButton(
+              language: language,
+              isSelected: language == currentLanguage,
+              onTap: () =>
+                  ref.read(languageProvider.notifier).setLanguage(language),
+            ),
+        ],
       ),
     );
   }
@@ -386,6 +415,49 @@ class _MenuItem extends StatelessWidget {
               if (isActive)
                 Icon(Icons.circle, size: 8, color: Colors.blue.shade300),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageButton extends StatelessWidget {
+  final AppLanguage language;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _LanguageButton({
+    required this.language,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: language.label,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(9),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? Colors.blue.withValues(alpha: 0.25)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Text(
+            language.code.toUpperCase(),
+            style: AppTheme.lexendRegular(
+              11,
+              color: isSelected ? Colors.white : Colors.white60,
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+            ),
           ),
         ),
       ),
