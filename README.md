@@ -24,5 +24,6 @@ Vercel publie le build pré-compilé du dossier `releases/current` (voir `vercel
 | `models/` | Modèles (`Project`, `Skill`, ...) |
 | `pages/` | Sections de la page d'accueil et pages de détail |
 | `widgets/` | Composants réutilisables |
-| `services/` | API GitHub, cache et providers Riverpod |
+| `services/` | API GitHub, cache, préférence de langue et providers Riverpod |
+| `l10n/` | Textes de l'interface et sélection de la langue (FR/EN) |
 | `utils/` | Thème, animations, extensions |
