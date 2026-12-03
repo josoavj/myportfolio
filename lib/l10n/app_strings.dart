@@ -1,3 +1,7 @@
+import 'package:myportfolio/constants/home_section.dart';
+import 'package:myportfolio/models/project.dart';
+import 'package:myportfolio/models/timeline_entry.dart';
+
 /// Textes affichés par l'application.
 ///
 /// [EnStrings] étend [FrStrings] et ne redéfinit que les textes déjà
@@ -20,7 +24,7 @@ abstract class AppStrings {
   String get closeMenuLabel;
   String get backToTopLabel;
   String get navHeader;
-  List<String> get sections;
+  String sectionLabel(HomeSection section);
 
   // À propos
   String get aboutTitle;
@@ -31,7 +35,6 @@ abstract class AppStrings {
   String get aboutReposDescription;
   String get aboutCommitsLabel;
   String get aboutCommitsDescription;
-  String get githubStatsError;
 
   // Parcours
   String get journeyTitle;
@@ -41,7 +44,7 @@ abstract class AppStrings {
   String get timelineHideDetails;
   String get timelineThesis;
   String get timelineRelatedProjects;
-  String timelineStatus(String id);
+  String timelineStatus(TimelineStatus status);
   String openProjectLabel(String name);
 
   // Compétences
@@ -58,7 +61,7 @@ abstract class AppStrings {
   String allProjectsTitle(int count);
   String get projectsEmpty;
   String get categoryAll;
-  String categoryLabel(String id);
+  String categoryLabel(ProjectCategory category);
 
   // Contact
   String get contactTitle;
@@ -91,7 +94,7 @@ abstract class AppStrings {
 
   // Statistiques GitHub
   String get githubLoading;
-  String get githubLoadError;
+  String get githubStatsError;
   String get githubDashboardTitle;
   String githubUpdated(String date);
   String get githubView;
