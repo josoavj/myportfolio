@@ -12,7 +12,7 @@ service en couche données.
 | Dossier | Responsabilité |
 | --- | --- |
 | `config/` | Configuration locale non versionnée de façon sensible |
-| `constants/` | Couleurs, URLs, durées et contenu du portfolio (projets, parcours, compétences) |
+| `constants/` | Couleurs, URLs, durées et contenu du portfolio, un jeu de données par langue (`app_data_fr.dart`, `app_data_en.dart`) derrière `AppData.of()` |
 | `l10n/` | Contrat des textes, implémentations FR/EN, langue courante et providers |
 | `models/` | Modèles de données (`Project`, `Skill`, `TimelineEntry`, `GitHubStats`) |
 | `pages/` | Sections de la page d'accueil et page de détail projet (couche présentation) |
@@ -36,7 +36,22 @@ service en couche données.
 - Le store est injecté au démarrage (`main.dart`) avant le premier rendu ; une
   valeur absente ou inconnue retombe sur le français.
 
+## Contenu par langue
+
+- `constants/portfolio_data.dart` : `PortfolioData`, le contrat du contenu
+  (parcours professionnel, parcours académique, projets, compétences).
+- `constants/app_data_fr.dart` / `constants/app_data_en.dart` : les deux jeux de
+  données, même structure, textes traduits.
+- `constants/app_data.dart` : `AppData.of(AppLanguage)` choisit le jeu de
+  données ; les pages le lisent avec la langue courante.
+- Les catégories de projets (`mobile`, `desktop`, `web`, `backend`, `tools`) et
+  les statuts de parcours (`ongoing`, `completed`, `obtained`, `continuous`)
+  sont des ids, traduits à l'affichage par `AppStrings`.
+
 ## Recent structural changes
+
+- 2026-12-03 · added `lib/constants/portfolio_data.dart`, `lib/constants/app_data_fr.dart`, `lib/constants/app_data_en.dart` · hold the content contract and one dataset per language, `AppData` becomes a facade
+- 2026-12-03 · changed `lib/widgets/top_bar.dart` · takes an ordered list of section keys, labels come from `AppStrings.sections`
 
 - 2026-12-03 · added `lib/l10n/app_strings.dart`, `lib/l10n/strings_fr.dart`, `lib/l10n/strings_en.dart`, `lib/l10n/language.dart` · hold the strings contract, the french/english texts and the current language providers
 - 2026-12-03 · added `lib/services/language_store.dart` · persists the selected language through SharedPreferences
