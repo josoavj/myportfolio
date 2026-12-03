@@ -12,7 +12,6 @@ class AppConstants {
   static const Color accentPurple = Colors.purple;
 
   // Textes
-  static const String appTitle = 'Josoa Vonjiniaina - Portfolio';
   static const String heroName = 'Josoa Vonjiniaina';
   static const String heroTitle =
       'Full Stack Developer | Mobile & Backend Specialist';
