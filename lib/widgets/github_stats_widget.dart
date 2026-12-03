@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:myportfolio/services/github_provider.dart';
 import 'package:myportfolio/services/url_launcher_service.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
 import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/models/github_stats.dart';
 import 'package:myportfolio/utils/app_theme.dart';
@@ -17,6 +18,9 @@ class GitHubStatsWidget extends ConsumerStatefulWidget {
 class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
+
+  /// Le `build` s'abonne à la langue : cette lecture profite du rebuild.
+  AppStrings get _strings => ref.read(stringsProvider);
 
   @override
   void initState() {
@@ -35,6 +39,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(stringsProvider);
     final isMobile = MediaQuery.of(context).size.width < 600;
     final githubStatsAsync = ref.watch(githubStatsProvider);
 
@@ -55,7 +60,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
           ),
           const SizedBox(height: 12),
           Text(
-            ref.read(stringsProvider).githubLoading,
+            _strings.githubLoading,
             style: AppTheme.subtitle(),
           ),
         ],
@@ -67,7 +72,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Text(
-        ref.read(stringsProvider).githubLoadError,
+        _strings.githubStatsError,
         style: AppTheme.subtitle(color: Colors.red),
       ),
     );
@@ -147,12 +152,12 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            ref.read(stringsProvider).githubDashboardTitle,
+            _strings.githubDashboardTitle,
             style: AppTheme.titleSmall(),
           ),
           const SizedBox(height: 8),
           Text(
-            ref.read(stringsProvider).githubUpdated(
+            _strings.githubUpdated(
                   _formatDate(stats.lastUpdated),
                 ),
             style: AppTheme.labelSmall(color: Colors.grey),
@@ -169,12 +174,12 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              ref.read(stringsProvider).githubDashboardTitle,
+              _strings.githubDashboardTitle,
               style: AppTheme.titleSmall(),
             ),
             const SizedBox(height: 8),
             Text(
-              ref.read(stringsProvider).githubUpdated(
+              _strings.githubUpdated(
                     _formatDate(stats.lastUpdated),
                   ),
               style: AppTheme.labelSmall(color: Colors.grey),
@@ -212,7 +217,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
               children: [
                 const Icon(Icons.open_in_new, size: 14, color: Colors.blue),
                 const SizedBox(width: 4),
-                Text(ref.read(stringsProvider).githubView,
+                Text(_strings.githubView,
                     style: AppTheme.lexendRegular(11,
                         color: Colors.blue, fontWeight: FontWeight.w600)),
               ],
@@ -229,20 +234,20 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          _buildStatBadge(ref.read(stringsProvider).githubTotal,
+          _buildStatBadge(_strings.githubTotal,
               '${stats.totalContributions}', Colors.blue),
           const SizedBox(width: 12),
-          _buildStatBadge(ref.read(stringsProvider).githubThisYear,
+          _buildStatBadge(_strings.githubThisYear,
               '${stats.thisYearContributions}', Colors.orange),
           const SizedBox(width: 12),
-          _buildStatBadge(ref.read(stringsProvider).githubStars,
+          _buildStatBadge(_strings.githubStars,
               '${stats.totalStars}', Colors.amber),
           const SizedBox(width: 12),
-          _buildStatBadge(ref.read(stringsProvider).githubFollowers,
+          _buildStatBadge(_strings.githubFollowers,
               stats.followers.toString(), Colors.green),
           const SizedBox(width: 12),
           _buildStatBadge(
-              ref.read(stringsProvider).githubAveragePerDay,
+              _strings.githubAveragePerDay,
               stats.averageContributionsPerDay.toStringAsFixed(1),
               Colors.cyan),
         ],
@@ -293,7 +298,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          ref.read(stringsProvider).githubContributionsByYear,
+          _strings.githubContributionsByYear,
           style: isMobile ? AppTheme.subtitleSmall() : AppTheme.subtitle(),
         ),
         const SizedBox(height: 16),
@@ -445,7 +450,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
               tooltipPadding: const EdgeInsets.all(8),
               getTooltipItem: (group, groupIndex, rod, rodIndex) {
                 return BarTooltipItem(
-                  ref.read(stringsProvider).githubContributionTooltip(
+                  _strings.githubContributionTooltip(
                     '${entries[groupIndex].key}',
                     rod.toY.toInt(),
                   ),
@@ -472,7 +477,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          ref.read(stringsProvider).githubPopularRepos,
+          _strings.githubPopularRepos,
           style: isMobile ? AppTheme.subtitleSmall() : AppTheme.subtitle(),
         ),
         const SizedBox(height: 12),
@@ -574,7 +579,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          ref.read(stringsProvider).githubTopLanguages,
+          _strings.githubTopLanguages,
           style: isMobile ? AppTheme.subtitleSmall() : AppTheme.subtitle(),
         ),
         const SizedBox(height: 12),
@@ -624,7 +629,7 @@ class _GitHubStatsWidgetState extends ConsumerState<GitHubStatsWidget>
   }
 
   String _formatDate(DateTime date) {
-    final strings = ref.read(stringsProvider);
+    final strings = _strings;
     final difference = DateTime.now().difference(date);
 
     if (difference.inMinutes < 1) return strings.timeJustNow;
