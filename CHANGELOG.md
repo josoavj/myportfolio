@@ -7,6 +7,12 @@ et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Empty the release target directory before copying, so a regenerated release keeps no file from an earlier build (`scripts/update-web-release.sh`).
+
+## [3.0.0] - 2026-12-03
+
 ### Added
 
 - Add a persistent FR/EN language switch in the top bar (`lib/l10n/language.dart`).
