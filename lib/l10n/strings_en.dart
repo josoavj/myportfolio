@@ -17,7 +17,7 @@ class EnStrings extends FrStrings {
   @override
   String get aboutProfile =>
       'I\'m Josoa Vonjiniaina, a developer based in Madagascar, driven by a constant will to learn and to build. '
-      'I specialise in the Flutter ecosystem — mobile apps and desktop software — and in backend architecture. I create and shape complete software solutions and applications. '
+      'I specialise in the Flutter ecosystem (mobile apps and desktop software) and in backend architecture. I create and shape complete software solutions and applications. '
       '\n \n What matters most when I build? Polished, intuitive interfaces that stay smooth and responsive, with security considered from the very first line of code. '
       'My goal is not to ship something that merely works today, but to build a clean, scalable architecture able to absorb tomorrow\'s growth without losing quality. '
       '\n \n With my Master\'s in Computer Science and Telecommunications nearly complete, I put that craft to work on ambitious projects: designing new solutions from scratch, or improving existing ones to give users the best possible experience. '
