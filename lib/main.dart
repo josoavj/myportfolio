@@ -34,6 +34,14 @@ class PortfolioApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = ref.watch(stringsProvider);
+    // Lexend sur tout le thème, y compris primaryTextTheme : sans cela,
+    // certains textes réclament Roboto et le moteur le télécharge.
+    final baseTheme = ThemeData(
+      fontFamily: 'Lexend',
+      primarySwatch: Colors.blue,
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: AppConstants.primaryDark,
+    );
 
     return MaterialApp(
       onGenerateTitle: (context) => strings.appTitle,
@@ -51,15 +59,11 @@ class PortfolioApp extends ConsumerWidget {
           const Breakpoint(start: 1921, end: double.infinity, name: '4K'),
         ],
       ),
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: AppConstants.primaryDark,
-        textTheme: Theme.of(context).textTheme.apply(
-              fontFamily: 'Lexend',
-              bodyColor: Colors.white,
-              displayColor: Colors.white,
-            ),
+      theme: baseTheme.copyWith(
+        textTheme: baseTheme.textTheme.apply(
+          bodyColor: Colors.white,
+          displayColor: Colors.white,
+        ),
       ),
       home: const PortfolioHomePage(),
     );
