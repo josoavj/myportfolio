@@ -5,7 +5,9 @@ import 'package:myportfolio/utils/category_style.dart';
 
 /// Pastille de filtre par catégorie (utilisée dans « Tous les projets »).
 class CategoryChip extends StatelessWidget {
+  /// Identifiant de catégorie ("all" pour toutes les catégories).
   final String category;
+  final String label;
   final bool isSelected;
   final VoidCallback onTap;
   final double fontSize;
@@ -13,6 +15,7 @@ class CategoryChip extends StatelessWidget {
   const CategoryChip({
     super.key,
     required this.category,
+    required this.label,
     required this.isSelected,
     required this.onTap,
     this.fontSize = 14,
@@ -55,7 +58,7 @@ class CategoryChip extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Text(
-              category,
+              label,
               style: AppTheme.lexendRegular(
                 fontSize,
                 color: isSelected ? color : Colors.white,
