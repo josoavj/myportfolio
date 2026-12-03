@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myportfolio/constants/app_data.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/models/skill.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 import 'package:myportfolio/widgets/section_title.dart';
@@ -8,24 +11,19 @@ import 'package:myportfolio/widgets/github_stats_widget.dart';
 import 'package:myportfolio/widgets/tech_badge.dart';
 import 'package:myportfolio/widgets/responsive_layout.dart';
 
-class SkillsSection extends StatefulWidget {
+class SkillsSection extends ConsumerStatefulWidget {
   const SkillsSection({super.key});
 
   @override
-  State<SkillsSection> createState() => _SkillsSectionState();
+  ConsumerState<SkillsSection> createState() => _SkillsSectionState();
 }
 
-class _SkillsSectionState extends State<SkillsSection> {
-  late final Map<String, List<Skill>> _skillsByCategory;
-
-  @override
-  void initState() {
-    super.initState();
-    _skillsByCategory = AppData.getSkillsByCategory();
-  }
-
+class _SkillsSectionState extends ConsumerState<SkillsSection> {
   @override
   Widget build(BuildContext context) {
+    final strings = ref.watch(stringsProvider);
+    final skillsByCategory =
+        AppData.of(ref.watch(languageProvider)).skillsByCategory;
     final isMobile = ResponsiveLayout.isMobile(context);
 
     return Container(
@@ -38,13 +36,13 @@ class _SkillsSectionState extends State<SkillsSection> {
           constraints: const BoxConstraints(maxWidth: 1200),
           child: Column(
             children: [
-              const SectionTitle(title: 'Expertise Technique'),
+              SectionTitle(title: strings.skillsTitle),
               const SizedBox(height: 80),
-              _buildSkillGrid(isMobile),
+              _buildSkillGrid(isMobile, skillsByCategory),
               const SizedBox(height: 100),
-              _buildStatsSection(),
+              _buildStatsSection(strings),
               const SizedBox(height: 100),
-              _buildGitHubSection(),
+              _buildGitHubSection(strings),
             ],
           ),
         ),
@@ -52,7 +50,8 @@ class _SkillsSectionState extends State<SkillsSection> {
     );
   }
 
-  Widget _buildSkillGrid(bool isMobile) {
+  Widget _buildSkillGrid(
+      bool isMobile, Map<String, List<Skill>> skillsByCategory) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = isMobile ? 1 : (constraints.maxWidth > 1000 ? 3 : 2);
@@ -63,7 +62,7 @@ class _SkillsSectionState extends State<SkillsSection> {
           spacing: 50,
           runSpacing: 40,
           alignment: WrapAlignment.center,
-          children: _skillsByCategory.entries.map((entry) {
+          children: skillsByCategory.entries.map((entry) {
             return SizedBox(
               width: cardWidth,
               child: _buildSkillCategoryCard(entry.key, entry.value),
@@ -106,7 +105,7 @@ class _SkillsSectionState extends State<SkillsSection> {
     );
   }
 
-  Widget _buildStatsSection() {
+  Widget _buildStatsSection(AppStrings strings) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 700;
@@ -121,21 +120,21 @@ class _SkillsSectionState extends State<SkillsSection> {
             StatCard(
               icon: Icons.rocket_launch_outlined,
               title: '5+',
-              subtitle: 'Projets Majeurs',
+              subtitle: strings.skillsStatProjects,
               color: Colors.blue,
               width: cardWidth,
             ),
             StatCard(
               icon: Icons.code,
               title: '3+',
-              subtitle: 'Années de Code',
+              subtitle: strings.skillsStatYears,
               color: Colors.green,
               width: cardWidth,
             ),
             StatCard(
               icon: Icons.hub_outlined,
               title: 'APEXNova Labs',
-              subtitle: 'Side project',
+              subtitle: strings.skillsStatSideProject,
               color: Colors.purple,
               width: cardWidth,
             ),
@@ -145,17 +144,17 @@ class _SkillsSectionState extends State<SkillsSection> {
     );
   }
 
-  Widget _buildGitHubSection() {
+  Widget _buildGitHubSection(AppStrings strings) {
     return Column(
       children: [
         Text(
-          'Activité Open Source',
+          strings.skillsGithubTitle,
           style: AppTheme.titleMedium(),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 15),
         Text(
-          'Suivi en temps réel de mes contributions GitHub',
+          strings.skillsGithubSubtitle,
           style: AppTheme.subtitleSmall(),
           textAlign: TextAlign.center,
         ),
