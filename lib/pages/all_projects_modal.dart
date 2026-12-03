@@ -24,9 +24,9 @@ class AllProjectsModal extends ConsumerStatefulWidget {
 
 class _AllProjectsModalState extends ConsumerState<AllProjectsModal> {
   /// null : toutes les catégories.
-  String? selectedCategory;
+  ProjectCategory? selectedCategory;
 
-  List<String?> get categories => [
+  List<ProjectCategory?> get categories => [
         null,
         ...{for (final p in widget.projects) p.category},
       ];
@@ -37,10 +37,10 @@ class _AllProjectsModalState extends ConsumerState<AllProjectsModal> {
     return widget.projects.where((p) => p.category == category).toList();
   }
 
-  Widget _buildChip(String? category, {required double fontSize}) {
+  Widget _buildChip(ProjectCategory? category, {required double fontSize}) {
     final strings = ref.watch(stringsProvider);
     return CategoryChip(
-      category: category ?? 'all',
+      category: category,
       label: category == null
           ? strings.categoryAll
           : strings.categoryLabel(category),
