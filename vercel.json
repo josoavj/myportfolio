@@ -17,6 +17,10 @@
         {
           "key": "Cross-Origin-Embedder-Policy",
           "value": "credentialless"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -30,7 +34,7 @@
       ]
     },
     {
-      "source": "/:file(index.html|flutter_bootstrap.js|flutter_service_worker.js|version.json|manifest.json|main.dart.js|main.dart.mjs|main.dart.wasm)",
+      "source": "/canvaskit/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -39,11 +43,29 @@
       ]
     },
     {
-      "source": "/:path*.(webp|png|jpg|jpeg|svg|ico|woff2|ttf|otf)",
+      "source": "/:path*.(webp|png|jpg|jpeg|svg|ico)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/main\\.dart\\..*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }
