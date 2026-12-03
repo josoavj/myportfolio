@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Script de mise à jour du web build pour Vercel (Optimisé WASM)
-# Usage: ./update-web-release.sh 2.0.0
+# Usage: ./update-web-release.sh 3.0.0
 
 set -e
 
@@ -9,8 +9,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_ROOT"
 
-VERSION=${1:-2.0.0}
-# Retirer le 'v' initial si présent pour normaliser (ex: v2.0.0 -> 2.0.0)
+VERSION=${1:-3.0.0}
+# Retirer le 'v' initial si présent pour normaliser (ex: v3.0.0 -> 3.0.0)
 VERSION=${VERSION#v}
 VERSION_DIR="releases/web-v$VERSION"
 
@@ -32,8 +32,10 @@ PYTHON_BIN="${PYTHON_BIN:-$HOME/.venv/bin/python}"
 [ -x "$PYTHON_BIN" ] || PYTHON_BIN=python3
 "$PYTHON_BIN" "$RESTORE_SCRIPT" "$PROJECT_ROOT/build/web"
 
-# Créer le dossier version
+# Repartir d'un dossier vide : une release régénérée ne doit pas conserver
+# les fichiers d'un build précédent.
 echo "Création du dossier release: $VERSION_DIR"
+rm -rf "$VERSION_DIR"
 mkdir -p "$VERSION_DIR"
 cp -r build/web/* "$VERSION_DIR/"
 
