@@ -1,20 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:myportfolio/constants/app_constants.dart';
+import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/services/url_launcher_service.dart';
 import 'package:myportfolio/utils/animation_utils.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 import 'package:myportfolio/widgets/section_title.dart';
 
-class ContactSection extends StatefulWidget {
+class ContactSection extends ConsumerStatefulWidget {
   const ContactSection({super.key});
 
   @override
-  State<ContactSection> createState() => _ContactSectionState();
+  ConsumerState<ContactSection> createState() => _ContactSectionState();
 }
 
-class _ContactSectionState extends State<ContactSection> {
+class _ContactSectionState extends ConsumerState<ContactSection> {
   static const String _email = 'josoavonjiniaina13@gmail.com';
   static const Color _accent = Colors.blue;
   static const Color _accentAlt = Colors.cyan;
@@ -35,19 +38,23 @@ class _ContactSectionState extends State<ContactSection> {
   void _submit() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final subject = 'Contact Portfolio - ${_nameController.text.trim()}';
-    final body = 'Nom: ${_nameController.text.trim()}\n'
-        'Email: ${_emailController.text.trim()}\n\n'
-        'Message:\n${_messageController.text.trim()}';
+    final strings = ref.read(stringsProvider);
+    final name = _nameController.text.trim();
+    final subject = strings.contactMailSubject(name);
+    final body = strings.contactMailBody(
+      name: name,
+      email: _emailController.text.trim(),
+      message: _messageController.text.trim(),
+    );
 
     UrlLauncherService.launchEmail(email: _email, subject: subject, body: body);
-    _showMessage('Ouverture de votre application de messagerie…');
+    _showMessage(strings.contactOpeningMail);
   }
 
   Future<void> _copyEmail() async {
     await Clipboard.setData(const ClipboardData(text: _email));
     if (!mounted) return;
-    _showMessage('Adresse email copiée');
+    _showMessage(ref.read(stringsProvider).contactEmailCopied);
   }
 
   void _showMessage(String text) {
@@ -68,6 +75,7 @@ class _ContactSectionState extends State<ContactSection> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = ref.watch(stringsProvider);
     final isMobile = MediaQuery.sizeOf(context).width < 600;
 
     return Stack(
@@ -83,7 +91,7 @@ class _ContactSectionState extends State<ContactSection> {
               constraints: const BoxConstraints(maxWidth: 1200),
               child: Column(
                 children: [
-                  const SectionTitle(title: 'Contactez-moi'),
+                  SectionTitle(title: strings.contactTitle),
                   SizedBox(height: isMobile ? 32 : 56),
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -93,19 +101,22 @@ class _ContactSectionState extends State<ContactSection> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(
-                                flex: 5, child: _buildIntro(isMobile: false)),
+                                flex: 5,
+                                child:
+                                    _buildIntro(isMobile: false, strings: strings)),
                             const SizedBox(width: 64),
                             Expanded(
                                 flex: 6,
-                                child: _buildFormCard(isMobile: false)),
+                                child: _buildFormCard(
+                                    isMobile: false, strings: strings)),
                           ],
                         );
                       }
                       return Column(
                         children: [
-                          _buildIntro(isMobile: isMobile),
+                          _buildIntro(isMobile: isMobile, strings: strings),
                           SizedBox(height: isMobile ? 32 : 40),
-                          _buildFormCard(isMobile: isMobile),
+                          _buildFormCard(isMobile: isMobile, strings: strings),
                         ],
                       );
                     },
@@ -119,12 +130,12 @@ class _ContactSectionState extends State<ContactSection> {
     );
   }
 
-  Widget _buildIntro({required bool isMobile}) {
+  Widget _buildIntro({required bool isMobile, required AppStrings strings}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Je suis ouvert aux collaborations et discussions !',
+          strings.contactIntro,
           style: AppTheme.lexendRegular(
             isMobile ? 20 : 30,
             color: Colors.white,
@@ -148,13 +159,14 @@ class _ContactSectionState extends State<ContactSection> {
           subtitle: _email,
           color: _accent,
           onTap: () => UrlLauncherService.launchURL(AppConstants.emailUrl),
-          trailing: _CopyButton(onPressed: _copyEmail),
+          trailing:
+              _CopyButton(onPressed: _copyEmail, label: strings.contactCopyEmail),
         ).withSlideUp(delay: const Duration(milliseconds: 250), distance: 14),
         const SizedBox(height: 12),
         _ChannelTile(
           icon: const FaIcon(FontAwesomeIcons.whatsapp),
           title: 'WhatsApp',
-          subtitle: 'Message direct',
+          subtitle: strings.contactWhatsAppSubtitle,
           color: const Color(0xFF25D366),
           onTap: () => UrlLauncherService.launchURL(AppConstants.whatsappUrl),
         ).withSlideUp(delay: const Duration(milliseconds: 320), distance: 14),
@@ -170,20 +182,20 @@ class _ContactSectionState extends State<ContactSection> {
         _ChannelTile(
           icon: const FaIcon(FontAwesomeIcons.linkedin),
           title: 'LinkedIn',
-          subtitle: 'Réseau professionnel',
+          subtitle: strings.contactLinkedInSubtitle,
           color: const Color(0xFF0A8AD6),
           onTap: () => UrlLauncherService.launchURL(AppConstants.linkedinUrl),
         ).withSlideUp(delay: const Duration(milliseconds: 460), distance: 14),
         const SizedBox(height: 24),
-        const Wrap(
+        Wrap(
           spacing: 10,
           runSpacing: 10,
           children: [
-            _InfoPill(
+            const _InfoPill(
                 icon: Icons.location_on_outlined, label: AppConstants.location),
             _InfoPill(
                 icon: Icons.rocket_launch_outlined,
-                label: 'Side project · APEXNova Labs'),
+                label: strings.contactSideProject),
           ],
         ).withFadeIn(delay: const Duration(milliseconds: 550)),
       ],
@@ -194,7 +206,8 @@ class _ContactSectionState extends State<ContactSection> {
   // Colonne droite : formulaire
   // ---------------------------------------------------------------------------
 
-  Widget _buildFormCard({required bool isMobile}) {
+  Widget _buildFormCard(
+      {required bool isMobile, required AppStrings strings}) {
     return Container(
       padding: EdgeInsets.all(isMobile ? 20 : 32),
       decoration: BoxDecoration(
@@ -209,7 +222,7 @@ class _ContactSectionState extends State<ContactSection> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Envoyez-moi un message',
+                strings.contactFormTitle,
                 style: AppTheme.lexendRegular(
                   isMobile ? 20 : 24,
                   color: Colors.white,
@@ -219,13 +232,13 @@ class _ContactSectionState extends State<ContactSection> {
               const SizedBox(height: 24),
               _buildField(
                 controller: _nameController,
-                label: 'Nom',
+                label: strings.contactFieldName,
                 icon: Icons.person_outline_rounded,
                 autofillHints: const [AutofillHints.name],
                 textInputAction: TextInputAction.next,
                 validator: (value) {
                   if (value == null || value.trim().length < 2) {
-                    return 'Indiquez votre nom';
+                    return strings.contactValidationName;
                   }
                   return null;
                 },
@@ -233,7 +246,7 @@ class _ContactSectionState extends State<ContactSection> {
               const SizedBox(height: 16),
               _buildField(
                 controller: _emailController,
-                label: 'Email',
+                label: strings.contactFieldEmail,
                 icon: Icons.alternate_email_rounded,
                 keyboardType: TextInputType.emailAddress,
                 autofillHints: const [AutofillHints.email],
@@ -241,7 +254,7 @@ class _ContactSectionState extends State<ContactSection> {
                 validator: (value) {
                   final text = value?.trim() ?? '';
                   if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(text)) {
-                    return 'Indiquez une adresse email valide';
+                    return strings.contactValidationEmail;
                   }
                   return null;
                 },
@@ -249,20 +262,20 @@ class _ContactSectionState extends State<ContactSection> {
               const SizedBox(height: 16),
               _buildField(
                 controller: _messageController,
-                label: 'Message',
+                label: strings.contactFieldMessage,
                 icon: Icons.chat_bubble_outline_rounded,
                 minLines: 5,
                 maxLines: 8,
                 keyboardType: TextInputType.multiline,
                 validator: (value) {
                   if (value == null || value.trim().length < 10) {
-                    return 'Votre message est un peu court (10 caractères minimum)';
+                    return strings.contactValidationMessage;
                   }
                   return null;
                 },
               ),
               const SizedBox(height: 24),
-              _buildSubmitButton(),
+              _buildSubmitButton(strings),
               const SizedBox(height: 14),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,7 +288,7 @@ class _ContactSectionState extends State<ContactSection> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Votre application de messagerie s\'ouvrira avec le message prêt à envoyer.',
+                      strings.contactMailHint,
                       style: AppTheme.lexendRegular(12,
                           color: Colors.grey.shade500, height: 1.5),
                     ),
@@ -343,10 +356,10 @@ class _ContactSectionState extends State<ContactSection> {
     );
   }
 
-  Widget _buildSubmitButton() {
+  Widget _buildSubmitButton(AppStrings strings) {
     return Semantics(
       button: true,
-      label: 'Envoyer le message',
+      label: strings.contactSendButton,
       child: Material(
         color: Colors.blue.shade600,
         borderRadius: BorderRadius.circular(16),
@@ -362,7 +375,7 @@ class _ContactSectionState extends State<ContactSection> {
                   const Icon(Icons.send_rounded, color: Colors.white, size: 20),
                   const SizedBox(width: 10),
                   Text(
-                    'Envoyer le message',
+                    strings.contactSendButton,
                     style: AppTheme.lexendRegular(
                       16,
                       color: Colors.white,
@@ -495,13 +508,14 @@ class _ChannelTileState extends State<_ChannelTile> {
 
 class _CopyButton extends StatelessWidget {
   final VoidCallback onPressed;
+  final String label;
 
-  const _CopyButton({required this.onPressed});
+  const _CopyButton({required this.onPressed, required this.label});
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: 'Copier l\'adresse email',
+      tooltip: label,
       onPressed: onPressed,
       icon: Icon(Icons.copy_rounded, size: 18, color: Colors.grey.shade400),
     );
