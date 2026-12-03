@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myportfolio/constants/app_constants.dart';
 import 'package:myportfolio/constants/app_data.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/models/project.dart';
 import 'package:myportfolio/models/timeline_entry.dart';
 import 'package:myportfolio/utils/app_theme.dart';
@@ -9,7 +11,7 @@ import 'package:myportfolio/utils/project_navigation.dart';
 /// Arbre du parcours : un tronc vertical avec des nœuds et des branches.
 /// Large écran : cartes en alternance gauche / droite, date du côté opposé.
 /// Écran étroit : tronc à gauche, cartes à droite.
-class TimelineTree extends StatelessWidget {
+class TimelineTree extends ConsumerWidget {
   final List<TimelineEntry> entries;
   final Color color;
 
@@ -22,11 +24,12 @@ class TimelineTree extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= wideBreakpoint;
-        final projects = AppData.getProjects();
+        final projects =
+            AppData.of(ref.watch(languageProvider)).projects;
 
         return Column(
           children: [
@@ -251,7 +254,7 @@ class _DateLabel extends StatelessWidget {
   }
 }
 
-class _TimelineCard extends StatefulWidget {
+class _TimelineCard extends ConsumerStatefulWidget {
   final TimelineEntry entry;
   final Color color;
   final List<Project> projects;
@@ -267,18 +270,18 @@ class _TimelineCard extends StatefulWidget {
   });
 
   @override
-  State<_TimelineCard> createState() => _TimelineCardState();
+  ConsumerState<_TimelineCard> createState() => _TimelineCardState();
 }
 
-class _TimelineCardState extends State<_TimelineCard> {
+class _TimelineCardState extends ConsumerState<_TimelineCard> {
   late bool _expanded = widget.initiallyExpanded;
 
   @override
   Widget build(BuildContext context) {
+    final strings = ref.watch(stringsProvider);
     final entry = widget.entry;
     final color = widget.color;
-    final isOngoingStatus =
-        entry.status == 'En cours' || entry.status == 'Continue';
+    final isOngoingStatus = entry.isOngoing;
 
     return Container(
       width: double.infinity,
@@ -298,7 +301,7 @@ class _TimelineCardState extends State<_TimelineCard> {
               _Chip(label: entry.badge, color: color, icon: entry.icon),
               if (entry.status != null)
                 _Chip(
-                  label: entry.status!,
+                  label: strings.timelineStatus(entry.status!),
                   color: isOngoingStatus ? Colors.amber : Colors.green,
                 ),
               if (widget.showPeriod && entry.duration != null)
@@ -354,7 +357,9 @@ class _TimelineCardState extends State<_TimelineCard> {
     return Semantics(
       button: true,
       expanded: _expanded,
-      label: _expanded ? 'Masquer les détails' : 'Voir les détails',
+      label: _expanded ?
+          ref.watch(stringsProvider).timelineHideDetails :
+          ref.watch(stringsProvider).timelineShowDetails,
       child: InkWell(
         onTap: () => setState(() => _expanded = !_expanded),
         borderRadius: BorderRadius.circular(8),
@@ -364,7 +369,9 @@ class _TimelineCardState extends State<_TimelineCard> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                _expanded ? 'Masquer les détails' : 'Voir les détails',
+                _expanded
+                    ? ref.watch(stringsProvider).timelineHideDetails
+                    : ref.watch(stringsProvider).timelineShowDetails,
                 style: AppTheme.lexendRegular(
                   13,
                   color: Colors.blue.shade300,
@@ -406,7 +413,8 @@ class _TimelineCardState extends State<_TimelineCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('MÉMOIRE', style: AppTheme.labelSmall(color: color)),
+                  Text(ref.watch(stringsProvider).timelineThesis,
+                      style: AppTheme.labelSmall(color: color)),
                   const SizedBox(height: 6),
                   Text(
                     entry.thesisTitle!,
@@ -459,7 +467,7 @@ class _TimelineCardState extends State<_TimelineCard> {
           ],
           if (entry.relatedProjects.isNotEmpty) ...[
             const SizedBox(height: 16),
-            Text('PROJETS LIÉS',
+            Text(ref.watch(stringsProvider).timelineRelatedProjects,
                 style: AppTheme.labelSmall(color: Colors.grey)),
             const SizedBox(height: 8),
             Wrap(
@@ -492,7 +500,7 @@ class _TimelineCardState extends State<_TimelineCard> {
     final found = project;
     return Semantics(
       button: true,
-      label: 'Ouvrir le projet ${found.name}',
+      label: ref.watch(stringsProvider).openProjectLabel(found.name),
       child: InkWell(
         onTap: () => openProject(context, found),
         borderRadius: BorderRadius.circular(20),
