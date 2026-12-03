@@ -1,4 +1,7 @@
+import 'package:myportfolio/constants/home_section.dart';
 import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/models/project.dart';
+import 'package:myportfolio/models/timeline_entry.dart';
 
 /// Textes de référence (français).
 class FrStrings extends AppStrings {
@@ -37,14 +40,14 @@ class FrStrings extends AppStrings {
   String get navHeader => 'NAVIGATION';
 
   @override
-  List<String> get sections => const [
-        'Accueil',
-        'À propos',
-        'Parcours',
-        'Compétences',
-        'Projets',
-        'Contact',
-      ];
+  String sectionLabel(HomeSection section) => switch (section) {
+        HomeSection.home => 'Accueil',
+        HomeSection.about => 'À propos',
+        HomeSection.journey => 'Parcours',
+        HomeSection.skills => 'Compétences',
+        HomeSection.projects => 'Projets',
+        HomeSection.contact => 'Contact',
+      };
 
   // À propos
   @override
@@ -104,12 +107,11 @@ class FrStrings extends AppStrings {
   String get timelineRelatedProjects => 'PROJETS LIÉS';
 
   @override
-  String timelineStatus(String id) => switch (id) {
-        'ongoing' => 'En cours',
-        'completed' => 'Terminé',
-        'obtained' => 'Obtenu',
-        'continuous' => 'En continu',
-        _ => id,
+  String timelineStatus(TimelineStatus status) => switch (status) {
+        TimelineStatus.ongoing => 'En cours',
+        TimelineStatus.completed => 'Terminé',
+        TimelineStatus.obtained => 'Obtenu',
+        TimelineStatus.continuous => 'En continu',
       };
 
   @override
@@ -152,13 +154,12 @@ class FrStrings extends AppStrings {
   String get categoryAll => 'Tous';
 
   @override
-  String categoryLabel(String id) => switch (id) {
-        'mobile' => 'Mobile',
-        'desktop' => 'Desktop',
-        'web' => 'Web',
-        'backend' => 'Backend',
-        'tools' => 'Outils',
-        _ => id,
+  String categoryLabel(ProjectCategory category) => switch (category) {
+        ProjectCategory.mobile => 'Mobile',
+        ProjectCategory.desktop => 'Desktop',
+        ProjectCategory.web => 'Web',
+        ProjectCategory.backend => 'Backend',
+        ProjectCategory.tools => 'Outils',
       };
 
   // Contact
@@ -239,9 +240,6 @@ class FrStrings extends AppStrings {
   // Statistiques GitHub
   @override
   String get githubLoading => 'Chargement des stats GitHub...';
-
-  @override
-  String get githubLoadError => 'Impossible de charger les stats GitHub';
 
   @override
   String get githubDashboardTitle => 'Tableau de bord GitHub';
