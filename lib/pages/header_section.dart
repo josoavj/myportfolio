@@ -1,19 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:myportfolio/constants/app_constants.dart';
+import 'package:myportfolio/l10n/language.dart';
 import 'package:myportfolio/utils/app_theme.dart';
 import 'package:myportfolio/widgets/social_button.dart';
 import 'package:myportfolio/widgets/cv_download_button.dart';
 import 'package:myportfolio/widgets/responsive_layout.dart';
 
-class HeaderSection extends StatefulWidget {
+class HeaderSection extends ConsumerStatefulWidget {
   const HeaderSection({super.key});
 
   @override
-  State<HeaderSection> createState() => _HeaderSectionState();
+  ConsumerState<HeaderSection> createState() => _HeaderSectionState();
 }
 
-class _HeaderSectionState extends State<HeaderSection>
+class _HeaderSectionState extends ConsumerState<HeaderSection>
     with SingleTickerProviderStateMixin {
   late AnimationController _glowController;
   late Animation<double> _glowAnimation;
@@ -165,7 +167,7 @@ class _HeaderSectionState extends State<HeaderSection>
           isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
         Text(
-          'Hello, je suis',
+          ref.watch(stringsProvider).heroGreeting,
           style: AppTheme.lexendRegular(
             isMobile ? 18 : 24,
             color: Colors.blue.shade300,
