@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:myportfolio/constants/app_constants.dart';
@@ -10,9 +9,7 @@ import 'package:myportfolio/services/github_service.dart';
 import 'package:myportfolio/services/language_store.dart';
 
 Future<void> main() async {
-  // Bloquer absolument tout appel réseau pour les polices
   WidgetsFlutterBinding.ensureInitialized();
-  GoogleFonts.config.allowRuntimeFetching = false;
 
   // Initialiser les services
   GitHubService.initializeServerlessUrl();
