@@ -11,7 +11,7 @@ import 'package:myportfolio/utils/app_theme.dart';
 /// - Le tout contenu dans un bloc rectangulaire aux coins arrondis
 /// - Popup de navigation qui s'affiche sous la barre (aligné à droite sur desktop, centré sur mobile)
 class TopBar extends ConsumerStatefulWidget {
-  final Map<String, GlobalKey> sections;
+  final List<GlobalKey> sections;
   final ScrollController scrollController;
 
   const TopBar({
@@ -47,25 +47,25 @@ class _TopBarState extends ConsumerState<TopBar> {
     }
   }
 
-  String _currentSection() {
-    String found = '';
-    double closest = double.infinity;
-    widget.sections.forEach((name, key) {
-      final context = key.currentContext;
-      if (context == null) return;
+  int _currentSection() {
+    var found = 0;
+    var closest = double.infinity;
+    for (var i = 0; i < widget.sections.length; i++) {
+      final context = widget.sections[i].currentContext;
+      if (context == null) continue;
       final box = context.findRenderObject() as RenderBox?;
-      if (box == null || !box.attached) return;
+      if (box == null || !box.attached) continue;
       final distance = box.localToGlobal(Offset.zero).dy.abs();
       if (distance < closest) {
         closest = distance;
-        found = name;
+        found = i;
       }
-    });
+    }
     return found;
   }
 
-  void _scrollToSection(String name) {
-    final context = widget.sections[name]?.currentContext;
+  void _scrollToSection(int index) {
+    final context = widget.sections[index].currentContext;
     if (context == null) return;
     Scrollable.ensureVisible(
       context,
@@ -86,18 +86,21 @@ class _TopBarState extends ConsumerState<TopBar> {
   Future<void> _openMenu() async {
     final active = _currentSection();
     final isMobile = MediaQuery.sizeOf(context).width < 600;
+    final strings = ref.read(stringsProvider);
 
-    final selected = await showGeneralDialog<String>(
+    final selected = await showGeneralDialog<int>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Fermer le menu',
+      barrierLabel: strings.closeMenuLabel,
       barrierColor:
           isMobile ? Colors.black.withValues(alpha: 0.5) : Colors.transparent,
       transitionDuration: const Duration(milliseconds: 220),
       pageBuilder: (context, animation, secondaryAnimation) {
         return _MenuPanel(
-          sections: widget.sections.keys.toList(),
-          active: active,
+          labels: strings.sections,
+          activeIndex: active,
+          closeLabel: strings.closeMenuLabel,
+          headerLabel: strings.navHeader,
         );
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
@@ -176,7 +179,7 @@ class _TopBarState extends ConsumerState<TopBar> {
   Widget _buildLogo() {
     return Semantics(
       button: true,
-      label: 'Retour en haut de la page',
+      label: ref.watch(stringsProvider).backToTopLabel,
       child: InkWell(
         onTap: _scrollToTop,
         borderRadius: BorderRadius.circular(8),
@@ -222,9 +225,11 @@ class _TopBarState extends ConsumerState<TopBar> {
   }
 
   Widget _buildMenuButton() {
+    final strings = ref.watch(stringsProvider);
+
     return Semantics(
       button: true,
-      label: 'Ouvrir le menu',
+      label: strings.openMenuLabel,
       child: InkWell(
         onTap: _openMenu,
         borderRadius: BorderRadius.circular(16),
@@ -236,7 +241,7 @@ class _TopBarState extends ConsumerState<TopBar> {
               const Icon(Icons.menu_rounded, color: Colors.white, size: 20),
               const SizedBox(width: 8),
               Text(
-                'Menu',
+                strings.menuLabel,
                 style: AppTheme.lexendRegular(
                   14,
                   color: Colors.white,
@@ -252,10 +257,17 @@ class _TopBarState extends ConsumerState<TopBar> {
 }
 
 class _MenuPanel extends StatelessWidget {
-  final List<String> sections;
-  final String active;
+  final List<String> labels;
+  final int activeIndex;
+  final String closeLabel;
+  final String headerLabel;
 
-  const _MenuPanel({required this.sections, required this.active});
+  const _MenuPanel({
+    required this.labels,
+    required this.activeIndex,
+    required this.closeLabel,
+    required this.headerLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -313,13 +325,12 @@ class _MenuPanel extends StatelessWidget {
                           children: [
                             _buildHeader(context),
                             const SizedBox(height: 4),
-                            for (var i = 0; i < sections.length; i++)
+                            for (var i = 0; i < labels.length; i++)
                               _MenuItem(
                                 index: i + 1,
-                                label: sections[i],
-                                isActive: sections[i] == active,
-                                onTap: () =>
-                                    Navigator.of(context).pop(sections[i]),
+                                label: labels[i],
+                                isActive: i == activeIndex,
+                                onTap: () => Navigator.of(context).pop(i),
                               ),
                           ],
                         ),
@@ -341,7 +352,7 @@ class _MenuPanel extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            'NAVIGATION',
+            headerLabel,
             style: AppTheme.lexendRegular(
               11,
               color: Colors.grey.shade500,
@@ -350,7 +361,7 @@ class _MenuPanel extends StatelessWidget {
           ),
           const Spacer(),
           IconButton(
-            tooltip: 'Fermer le menu',
+            tooltip: closeLabel,
             icon: const Icon(Icons.close, color: Colors.white70, size: 22),
             onPressed: () => Navigator.of(context).pop(),
           ),
