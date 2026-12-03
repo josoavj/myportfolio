@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:myportfolio/constants/home_section.dart';
 import 'package:myportfolio/pages/about_section.dart';
 import 'package:myportfolio/pages/contact_section.dart';
 import 'package:myportfolio/pages/footer_section.dart';
@@ -25,15 +26,10 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
   /// peint le premier écran sans attendre la mise en page des autres sections.
   bool _isBodyReady = false;
 
-  /// Une clé par section, dans l'ordre des libellés de `AppStrings.sections`.
-  final List<GlobalKey> _sectionKeys = [
-    GlobalKey(), // Accueil
-    GlobalKey(), // À propos
-    GlobalKey(), // Parcours
-    GlobalKey(), // Compétences
-    GlobalKey(), // Projets
-    GlobalKey(), // Contact
-  ];
+  /// Une ancre par section, dans l'ordre d'affichage.
+  final Map<HomeSection, GlobalKey> _sectionKeys = {
+    for (final section in HomeSection.values) section: GlobalKey(),
+  };
 
   @override
   void initState() {
@@ -70,25 +66,25 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
               controller: _scrollController,
               child: Column(
                 children: [
-                  HeaderSection(key: _sectionKeys[0]),
+                  HeaderSection(key: _sectionKeys[HomeSection.home]),
                   _buildSection(
-                    key: _sectionKeys[1],
+                    key: _sectionKeys[HomeSection.about]!,
                     child: const AboutSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys[2],
+                    key: _sectionKeys[HomeSection.journey]!,
                     child: const JourneySection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys[3],
+                    key: _sectionKeys[HomeSection.skills]!,
                     child: const SkillsSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys[4],
+                    key: _sectionKeys[HomeSection.projects]!,
                     child: const ProjectsSection(),
                   ),
                   _buildSection(
-                    key: _sectionKeys[5],
+                    key: _sectionKeys[HomeSection.contact]!,
                     child: const ContactSection(),
                   ),
                   const FooterSection(),
