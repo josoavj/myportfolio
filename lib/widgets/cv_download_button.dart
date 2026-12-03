@@ -24,8 +24,8 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
   Future<void> _downloadCV() async {
     if (!CVDownloadService.isCVAvailable(AppConstants.cvUrl)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('CV non disponible pour le moment'),
+        SnackBar(
+          content: Text(ref.read(stringsProvider).cvUnavailable),
           backgroundColor: Colors.orange,
         ),
       );
@@ -42,8 +42,8 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
 
     if (!success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Erreur lors de l\'ouverture du CV'),
+        SnackBar(
+          content: Text(ref.read(stringsProvider).cvError),
           backgroundColor: Colors.red,
         ),
       );
