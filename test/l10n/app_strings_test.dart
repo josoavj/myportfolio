@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:myportfolio/constants/home_section.dart';
 import 'package:myportfolio/l10n/app_strings.dart';
+import 'package:myportfolio/models/project.dart';
+import 'package:myportfolio/models/timeline_entry.dart';
 import 'package:myportfolio/l10n/strings_en.dart';
 import 'package:myportfolio/l10n/strings_fr.dart';
 
@@ -14,7 +17,7 @@ List<String> _allStrings(AppStrings strings) => [
       strings.closeMenuLabel,
       strings.backToTopLabel,
       strings.navHeader,
-      ...strings.sections,
+      for (final section in HomeSection.values) strings.sectionLabel(section),
       strings.aboutTitle,
       strings.aboutProfile,
       strings.aboutRankLabel,
@@ -31,8 +34,8 @@ List<String> _allStrings(AppStrings strings) => [
       strings.timelineHideDetails,
       strings.timelineThesis,
       strings.timelineRelatedProjects,
-      strings.timelineStatus('ongoing'),
-      strings.timelineStatus('completed'),
+      for (final status in TimelineStatus.values)
+        strings.timelineStatus(status),
       strings.openProjectLabel('myportfolio'),
       strings.skillsTitle,
       strings.skillsStatProjects,
@@ -45,8 +48,8 @@ List<String> _allStrings(AppStrings strings) => [
       strings.allProjectsTitle(3),
       strings.projectsEmpty,
       strings.categoryAll,
-      strings.categoryLabel('mobile'),
-      strings.categoryLabel('tools'),
+      for (final category in ProjectCategory.values)
+        strings.categoryLabel(category),
       strings.contactTitle,
       strings.contactIntro,
       strings.contactFormTitle,
@@ -69,7 +72,7 @@ List<String> _allStrings(AppStrings strings) => [
       strings.footerCopyright,
       strings.footerBuiltWith,
       strings.githubLoading,
-      strings.githubLoadError,
+      strings.githubStatsError,
       strings.githubDashboardTitle,
       strings.githubUpdated('today'),
       strings.githubView,
@@ -127,10 +130,11 @@ void main() {
     expect(english.heroGreeting, isNot(french.heroGreeting));
     expect(english.aboutTitle, isNot(french.aboutTitle));
     expect(english.aboutProfile, isNot(french.aboutProfile));
-    expect(english.sections, isNot(french.sections));
+    expect(english.sectionLabel(HomeSection.home),
+        isNot(french.sectionLabel(HomeSection.home)));
     expect(english.journeyTitle, isNot(french.journeyTitle));
-    expect(english.timelineStatus('ongoing'),
-        isNot(french.timelineStatus('ongoing')));
+    expect(english.timelineStatus(TimelineStatus.ongoing),
+        isNot(french.timelineStatus(TimelineStatus.ongoing)));
     expect(english.projectsViewAll, isNot(french.projectsViewAll));
     expect(english.contactSendButton, isNot(french.contactSendButton));
     expect(english.footerCopyright, isNot(french.footerCopyright));
