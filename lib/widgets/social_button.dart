@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportfolio/services/url_launcher_service.dart';
-import 'package:myportfolio/utils/app_theme.dart';
 
+/// Bouton réseau du héros : icône seule, bord fin, survol bleu du thème.
 class SocialButton extends StatefulWidget {
   final Widget icon;
   final String label;
@@ -19,43 +19,39 @@ class SocialButton extends StatefulWidget {
 }
 
 class _SocialButtonState extends State<SocialButton> {
-  bool isHovered = false;
+  bool _isHovered = false;
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => isHovered = true),
-      onExit: (_) => setState(() => isHovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        decoration: AppTheme.glassDecoration(
-          color: isHovered ? Colors.blue : Colors.blueGrey,
-          opacity: isHovered ? 0.2 : 0.1,
-          borderRadius: 30,
-        ),
-        child: ElevatedButton.icon(
-          onPressed: () => UrlLauncherService.launchURL(widget.url),
-          icon: IconTheme(
-            data: IconThemeData(
-              size: 20,
-              color: isHovered ? Colors.blue.shade300 : Colors.white,
+    final color = _isHovered ? Colors.blue.shade300 : Colors.white70;
+
+    return Tooltip(
+      message: widget.label,
+      child: Semantics(
+        button: true,
+        label: widget.label,
+        child: MouseRegion(
+          onEnter: (_) => setState(() => _isHovered = true),
+          onExit: (_) => setState(() => _isHovered = false),
+          child: Material(
+            color: Colors.white.withValues(alpha: 0.04),
+            shape: CircleBorder(
+              side: BorderSide(color: color.withValues(alpha: 0.45)),
             ),
-            child: widget.icon,
-          ),
-          label: Text(
-            widget.label,
-            style: AppTheme.labelSmall(
-              color: isHovered ? Colors.blue.shade300 : Colors.white,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () => UrlLauncherService.launchURL(widget.url),
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Center(
+                  child: IconTheme(
+                    data: IconThemeData(size: 17, color: color),
+                    child: widget.icon,
+                  ),
+                ),
+              ),
             ),
-          ),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.transparent,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30),
-            ),
-            elevation: 0,
           ),
         ),
       ),

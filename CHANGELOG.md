@@ -7,9 +7,25 @@ et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Changed
+
+- Turn the top bar into a full-width 64 px glass bar with a blurred backdrop, square corners and no border line, with inline section links on wide screens and a round menu button on small screens (`lib/widgets/top_bar.dart`).
+- Give the mobile menu panel the same glass treatment and keep a single close button in the top bar (`lib/widgets/top_bar.dart`).
+- Rework the hero around an oversized two-line name and an arched portrait, with the existing dark blue theme colours (`lib/pages/header_section.dart`).
+- Move the hero role and specialties into translated strings (`lib/l10n/strings_fr.dart`).
+- Turn the hero social links into icon-only buttons and give the CV button a solid theme blue style (`lib/widgets/social_button.dart`, `lib/widgets/cv_download_button.dart`).
+- Wait up to 15 seconds for the GitHub statistics API instead of 10 (`lib/services/github_service.dart`).
+- Show the GitHub error message instead of fixed, invented figures when the statistics API fails (`lib/services/github_service.dart`).
+- Pin `material_ui` to `^1.12.0` (`pubspec.yaml`).
+
 ### Fixed
 
 - Empty the release target directory before copying, so a regenerated release keeps no file from an earlier build (`scripts/update-web-release.sh`).
+- Animate the avatar halo shadow alpha directly, and drop the shadow on faded elements, so Impeller no longer logs `SetInheritedOpacity` errors every frame on Linux (`lib/pages/header_section.dart`).
+
+### Removed
+
+- Remove the unused `lib/config/secrets.dart` file that held a GitHub token in plain text.
 
 ## [3.0.0] - 2026-12-03
 

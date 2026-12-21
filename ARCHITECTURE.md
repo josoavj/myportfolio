@@ -11,7 +11,6 @@ service en couche données.
 
 | Dossier | Responsabilité |
 | --- | --- |
-| `config/` | Configuration locale non versionnée de façon sensible |
 | `constants/` | Couleurs, URLs, durées et contenu du portfolio, un jeu de données par langue (`app_data_fr.dart`, `app_data_en.dart`) derrière `AppData.of()` |
 | `l10n/` | Contrat des textes, implémentations FR/EN, langue courante et providers |
 | `models/` | Modèles de données (`Project`, `Skill`, `TimelineEntry`, `GitHubStats`) et les énumérations neutres `ProjectCategory` / `TimelineStatus` |
@@ -52,6 +51,8 @@ service en couche données.
   `PortfolioHomePage` y associe une ancre par section.
 
 ## Recent structural changes
+
+- 2026-12-21 · removed `lib/config/secrets.dart` · held an unused GitHub token; the empty folder is gone
 
 - 2026-12-03 · added `lib/constants/home_section.dart` · lists the home sections in display order, shared by the anchors, the top bar and the labels
 - 2026-12-03 · added `ProjectCategory` in `lib/models/project.dart` and `TimelineStatus` in `lib/models/timeline_entry.dart` · replace display ids so labels are checked by the compiler

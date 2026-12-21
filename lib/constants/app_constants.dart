@@ -13,8 +13,6 @@ class AppConstants {
 
   // Textes
   static const String heroName = 'Josoa Vonjiniaina';
-  static const String heroTitle =
-      'Full Stack Developer | Mobile & Backend Specialist';
   static const String location = 'Antananarivo, Madagascar';
 
   // URLs

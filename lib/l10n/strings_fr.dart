@@ -15,6 +15,15 @@ class FrStrings extends AppStrings {
   String get heroGreeting => 'Hello, je suis';
 
   @override
+  String get heroRole => 'Développeur full stack';
+
+  @override
+  String get heroSpecialties => 'Mobile et backend';
+
+  @override
+  String get heroPhotoAlt => 'Portrait de Josoa Vonjiniaina';
+
+  @override
   String get cvButton => 'Mon CV';
 
   @override

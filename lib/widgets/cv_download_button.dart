@@ -60,10 +60,9 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        decoration: AppTheme.glassDecoration(
-          color: _isHovered ? Colors.blue : Colors.blueGrey,
-          opacity: _isHovered ? 0.2 : 0.1,
-          borderRadius: 30,
+        decoration: BoxDecoration(
+          color: _isHovered ? Colors.blue.shade500 : Colors.blue.shade600,
+          borderRadius: BorderRadius.circular(30),
         ),
         child: ElevatedButton.icon(
           onPressed: isCVAvailable && !_isLoading ? _downloadCV : null,
@@ -76,24 +75,24 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
                     valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                   ),
                 )
-              : Icon(
+              : const Icon(
                   Icons.download_rounded,
                   size: 20,
-                  color: _isHovered ? Colors.blue.shade300 : Colors.white,
+                  color: Colors.white,
                 ),
           label: Text(
             ref.watch(stringsProvider).cvButton,
-            style: AppTheme.labelSmall(
-              color: _isHovered ? Colors.blue.shade300 : Colors.white,
+            style: AppTheme.lexendRegular(
+              13,
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
             ),
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
             foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30),
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            shape: const StadiumBorder(),
             elevation: 0,
           ),
         ),

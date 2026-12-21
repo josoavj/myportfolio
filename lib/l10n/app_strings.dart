@@ -14,6 +14,9 @@ abstract class AppStrings {
 
   // Héros
   String get heroGreeting;
+  String get heroRole;
+  String get heroSpecialties;
+  String get heroPhotoAlt;
   String get cvButton;
   String get cvUnavailable;
   String get cvError;

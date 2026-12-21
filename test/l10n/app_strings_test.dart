@@ -9,6 +9,9 @@ import 'package:myportfolio/l10n/strings_fr.dart';
 List<String> _allStrings(AppStrings strings) => [
       strings.appTitle,
       strings.heroGreeting,
+      strings.heroRole,
+      strings.heroSpecialties,
+      strings.heroPhotoAlt,
       strings.cvButton,
       strings.cvUnavailable,
       strings.cvError,
@@ -128,6 +131,9 @@ void main() {
 
   test('translated sections differ from the french reference', () {
     expect(english.heroGreeting, isNot(french.heroGreeting));
+    expect(english.heroRole, isNot(french.heroRole));
+    expect(english.heroSpecialties, isNot(french.heroSpecialties));
+    expect(english.heroPhotoAlt, isNot(french.heroPhotoAlt));
     expect(english.aboutTitle, isNot(french.aboutTitle));
     expect(english.aboutProfile, isNot(french.aboutProfile));
     expect(english.sectionLabel(HomeSection.home),
