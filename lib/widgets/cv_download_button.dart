@@ -61,9 +61,7 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: _isHovered
-              ? Color.lerp(AppConstants.brass, AppConstants.cream, 0.25)
-              : AppConstants.brass,
+          color: _isHovered ? Colors.blue.shade500 : Colors.blue.shade600,
           borderRadius: BorderRadius.circular(30),
         ),
         child: ElevatedButton.icon(
@@ -74,25 +72,25 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(AppConstants.ink),
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                   ),
                 )
               : const Icon(
                   Icons.download_rounded,
                   size: 20,
-                  color: AppConstants.ink,
+                  color: Colors.white,
                 ),
           label: Text(
             ref.watch(stringsProvider).cvButton,
             style: AppTheme.lexendRegular(
               13,
-              color: AppConstants.ink,
+              color: Colors.white,
               fontWeight: FontWeight.w600,
             ),
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
-            foregroundColor: AppConstants.ink,
+            foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             shape: const StadiumBorder(),
             elevation: 0,
