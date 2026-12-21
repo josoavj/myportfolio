@@ -120,23 +120,25 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // Halo : flou fixe mis en cache (RepaintBoundary), seule l'opacité
-          // s'anime. Animer blurRadius forçait un nouveau flou à chaque frame.
+          // Halo : l'alpha de l'ombre s'anime directement. Une couche
+          // d'opacité autour d'une ombre floue fait échouer la validation
+          // d'Impeller sur Linux (SetInheritedOpacity sur un contenu qui ne
+          // l'accepte pas).
           Positioned.fill(
-            child: RepaintBoundary(
-              child: FadeTransition(
-                opacity: _haloOpacity,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.blue.withValues(alpha: 0.4),
-                        blurRadius: 40,
-                        spreadRadius: 18,
+            child: AnimatedBuilder(
+              animation: _haloOpacity,
+              builder: (context, child) => DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.blue.withValues(
+                        alpha: 0.4 * _haloOpacity.value,
                       ),
-                    ],
-                  ),
+                      blurRadius: 40,
+                      spreadRadius: 18,
+                    ),
+                  ],
                 ),
               ),
             ),
