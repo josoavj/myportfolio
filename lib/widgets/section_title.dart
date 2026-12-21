@@ -36,13 +36,6 @@ class SectionTitle extends StatelessWidget {
               colors: [Colors.blue, Colors.cyan],
             ),
             borderRadius: BorderRadius.circular(10),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.blue.withValues(alpha: 0.5),
-                blurRadius: 10,
-                offset: const Offset(0, 2),
-              ),
-            ],
           ),
         ).withScaleIn(
           delay: const Duration(milliseconds: 200),
