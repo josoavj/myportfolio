@@ -55,6 +55,27 @@ void main() {
       expect(computations, 1);
     });
 
+    test('failed computations are not cached', () async {
+      final cache = CacheService();
+      cache.clear();
+      var computations = 0;
+
+      Future<int> compute() async {
+        computations++;
+        throw Exception('network error');
+      }
+
+      await expectLater(
+        cache.getOrCompute<int>('failure', compute),
+        throwsException,
+      );
+      await expectLater(
+        cache.getOrCompute<int>('failure', compute),
+        throwsException,
+      );
+      expect(computations, 2);
+    });
+
     test('expired entries are recomputed', () async {
       final cache = CacheService();
       cache.clear();
