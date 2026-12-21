@@ -9,9 +9,9 @@ et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Changed
 
-- Rework the hero around an oversized two-line name, an ink, cream and brass palette, and an arched portrait (`lib/pages/header_section.dart`).
+- Rework the hero around an oversized two-line name and an arched portrait, with the existing dark blue theme colours (`lib/pages/header_section.dart`).
 - Move the hero role and specialties into translated strings (`lib/l10n/strings_fr.dart`).
-- Turn the hero social links into icon-only buttons and give the CV button the brass style (`lib/widgets/social_button.dart`, `lib/widgets/cv_download_button.dart`).
+- Turn the hero social links into icon-only buttons and give the CV button a solid theme blue style (`lib/widgets/social_button.dart`, `lib/widgets/cv_download_button.dart`).
 - Wait up to 15 seconds for the GitHub statistics API instead of 10 (`lib/services/github_service.dart`).
 - Show the GitHub error message instead of fixed, invented figures when the statistics API fails (`lib/services/github_service.dart`).
 - Pin `material_ui` to `^1.12.0` (`pubspec.yaml`).
