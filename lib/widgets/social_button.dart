@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:myportfolio/constants/app_constants.dart';
 import 'package:myportfolio/services/url_launcher_service.dart';
 
-/// Bouton réseau du héros : icône seule, bord fin, survol laiton.
+/// Bouton réseau du héros : icône seule, bord fin, survol bleu du thème.
 class SocialButton extends StatefulWidget {
   final Widget icon;
   final String label;
@@ -24,7 +23,7 @@ class _SocialButtonState extends State<SocialButton> {
 
   @override
   Widget build(BuildContext context) {
-    final color = _isHovered ? AppConstants.brass : AppConstants.sage;
+    final color = _isHovered ? Colors.blue.shade300 : Colors.white70;
 
     return Tooltip(
       message: widget.label,
@@ -35,9 +34,9 @@ class _SocialButtonState extends State<SocialButton> {
           onEnter: (_) => setState(() => _isHovered = true),
           onExit: (_) => setState(() => _isHovered = false),
           child: Material(
-            color: AppConstants.ink,
+            color: Colors.white.withValues(alpha: 0.04),
             shape: CircleBorder(
-              side: BorderSide(color: color.withValues(alpha: 0.55)),
+              side: BorderSide(color: color.withValues(alpha: 0.45)),
             ),
             child: InkWell(
               customBorder: const CircleBorder(),
