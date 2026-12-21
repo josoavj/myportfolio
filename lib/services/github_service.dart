@@ -17,6 +17,7 @@ class GitHubService {
     'Accept': 'application/json',
     'Content-Type': 'application/json',
   };
+  static const Duration _requestTimeout = Duration(seconds: 15);
 
   /// Initialiser l'URL de la fonction serverless
   static void initializeServerlessUrl() {
@@ -54,57 +55,53 @@ class GitHubService {
 
   /// Récupère les stats depuis la fonction serverless
   static Future<GitHubStats> _fetchGitHubStats() async {
-    try {
-      final response = await http
-          .get(
-            Uri.parse(_serverlessApiUrl),
-            headers: _publicHeaders,
-          )
-          .timeout(const Duration(seconds: 10));
+    final response = await http
+        .get(
+          Uri.parse(_serverlessApiUrl),
+          headers: _publicHeaders,
+        )
+        .timeout(_requestTimeout);
 
-      if (response.statusCode != 200) {
-        return _getDefaultStats();
-      }
-
-      final data = jsonDecode(response.body);
-
-      // Parse les repos
-      final topRepos = <RepoData>[];
-      if (data['topRepositories'] is List) {
-        for (var repo in data['topRepositories']) {
-          topRepos.add(RepoData.fromJson(repo));
-        }
-      }
-
-      // Parse les langages
-      final topLanguages = <LanguageData>[];
-      if (data['topLanguages'] is List) {
-        for (var lang in data['topLanguages']) {
-          topLanguages.add(LanguageData.fromJson(lang));
-        }
-      }
-
-      return GitHubStats(
-        totalContributions: data['totalContributions'] ?? 0,
-        thisYearContributions: data['thisYearContributions'] ?? 3580,
-        longestStreak: data['longestStreak'] ?? 127,
-        contributionsByYear:
-            _parseContributionsByYear(data['contributionsByYear'] ?? {}),
-        averageContributionsPerDay:
-            (data['averageContributionsPerDay'] ?? 0.0).toDouble(),
-        followers: data['followers'] ?? 0,
-        following: data['following'] ?? 0,
-        publicRepos: data['publicRepos'] ?? 0,
-        totalStars: data['totalStars'] ?? 0,
-        topRepositories: topRepos,
-        topLanguages: topLanguages,
-        lastUpdated: data['lastUpdated'] != null
-            ? DateTime.parse(data['lastUpdated'] as String)
-            : DateTime.now(),
-      );
-    } catch (e) {
-      return _getDefaultStats();
+    if (response.statusCode != 200) {
+      throw Exception('GitHub stats request failed (${response.statusCode})');
     }
+
+    final data = jsonDecode(response.body);
+
+    // Parse les repos
+    final topRepos = <RepoData>[];
+    if (data['topRepositories'] is List) {
+      for (var repo in data['topRepositories']) {
+        topRepos.add(RepoData.fromJson(repo));
+      }
+    }
+
+    // Parse les langages
+    final topLanguages = <LanguageData>[];
+    if (data['topLanguages'] is List) {
+      for (var lang in data['topLanguages']) {
+        topLanguages.add(LanguageData.fromJson(lang));
+      }
+    }
+
+    return GitHubStats(
+      totalContributions: data['totalContributions'] ?? 0,
+      thisYearContributions: data['thisYearContributions'] ?? 0,
+      longestStreak: data['longestStreak'] ?? 0,
+      contributionsByYear:
+          _parseContributionsByYear(data['contributionsByYear'] ?? {}),
+      averageContributionsPerDay:
+          (data['averageContributionsPerDay'] ?? 0.0).toDouble(),
+      followers: data['followers'] ?? 0,
+      following: data['following'] ?? 0,
+      publicRepos: data['publicRepos'] ?? 0,
+      totalStars: data['totalStars'] ?? 0,
+      topRepositories: topRepos,
+      topLanguages: topLanguages,
+      lastUpdated: data['lastUpdated'] != null
+          ? DateTime.parse(data['lastUpdated'] as String)
+          : DateTime.now(),
+    );
   }
 
   /// Parse les contributions par année depuis la réponse API
@@ -118,41 +115,6 @@ class GitHubService {
       }
     });
     return result;
-  }
-
-  /// Calcule le total des contributions depuis tous les ans
-  static int _calculateTotalFromAllYears() {
-    final byYear = _getContributionsByYear();
-    return byYear.values.fold(0, (sum, val) => sum + val);
-  }
-
-  /// Retourne les contributions par année
-  static Map<int, int> _getContributionsByYear() {
-    return {
-      2025: 3580, // En cours
-      2024: 1092,
-      2023: 1391, // Mis à jour pour correspondre au total de ~6.5k
-      2022: 497,
-      2021: 4,
-    };
-  }
-
-  /// Retourne les stats par défaut si l'API est indisponible
-  static GitHubStats _getDefaultStats() {
-    return GitHubStats(
-      totalContributions: _calculateTotalFromAllYears(),
-      thisYearContributions: 3580,
-      longestStreak: 127,
-      contributionsByYear: _getContributionsByYear(),
-      averageContributionsPerDay: 9.8,
-      followers: 0,
-      following: 0,
-      publicRepos: 0,
-      totalStars: 0,
-      topRepositories: [],
-      topLanguages: [],
-      lastUpdated: DateTime.now(),
-    );
   }
 
   /// Récupère les infos de l'utilisateur avec cache
@@ -172,7 +134,7 @@ class GitHubService {
             Uri.parse('$_restApiUrl/users/$_username'),
             headers: _publicHeaders,
           )
-          .timeout(const Duration(seconds: 10));
+          .timeout(_requestTimeout);
 
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
@@ -194,7 +156,7 @@ class GitHubService {
             Uri.parse(url),
             headers: _publicHeaders,
           )
-          .timeout(const Duration(seconds: 10));
+          .timeout(_requestTimeout);
 
       if (response.statusCode == 200) {
         final repos = jsonDecode(response.body);
@@ -235,7 +197,7 @@ class GitHubService {
                 Uri.parse('$_restApiUrl/repos/$_username/$repo/languages'),
                 headers: _publicHeaders,
               )
-              .timeout(const Duration(seconds: 10));
+              .timeout(_requestTimeout);
           if (response.statusCode == 200) {
             final data = jsonDecode(response.body) as Map<String, dynamic>;
             return {
