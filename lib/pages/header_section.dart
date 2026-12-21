@@ -48,7 +48,17 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
     return Container(
       constraints: BoxConstraints(minHeight: size.height),
       width: double.infinity,
-      color: AppConstants.ink,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppConstants.primaryDark,
+            AppConstants.secondaryDark,
+            Colors.blue.shade900.withValues(alpha: 0.2),
+          ],
+        ),
+      ),
       child: SafeArea(
         bottom: false,
         child: Center(
@@ -84,7 +94,7 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
             Container(
               width: 1,
               height: portraitWidth * _portraitRatio,
-              color: AppConstants.brass.withValues(alpha: 0.35),
+              color: Colors.blue.withValues(alpha: 0.4),
             ),
             const SizedBox(width: 48),
             Expanded(
@@ -138,7 +148,7 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
             strings.heroGreeting,
             style: AppTheme.lexendRegular(
               isCompact ? 14 : 15,
-              color: AppConstants.sage,
+              color: Colors.blue.shade300,
               fontWeight: FontWeight.w500,
               letterSpacing: 0.6,
             ),
@@ -165,7 +175,7 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
                 strings.heroRole,
                 style: AppTheme.lexendRegular(
                   isCompact ? 20 : 24,
-                  color: AppConstants.cream,
+                  color: Colors.white,
                   fontWeight: FontWeight.w500,
                   height: 1.25,
                 ),
@@ -175,7 +185,7 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
                 strings.heroSpecialties,
                 style: AppTheme.lexendRegular(
                   isCompact ? 16 : 18,
-                  color: AppConstants.sage,
+                  color: Colors.grey.shade300,
                   height: 1.4,
                 ),
               ),
@@ -187,10 +197,10 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
           start: 0.32,
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_outlined,
                 size: 18,
-                color: AppConstants.sage,
+                color: Colors.blue.shade300,
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -198,7 +208,7 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
                   AppConstants.location,
                   style: AppTheme.lexendRegular(
                     isCompact ? 14 : 15,
-                    color: AppConstants.sage,
+                    color: Colors.grey.shade300,
                   ),
                 ),
               ),
@@ -213,7 +223,7 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
 
   TextStyle _nameStyle(double size) => AppTheme.lexendRegular(
         size,
-        color: AppConstants.cream,
+        color: Colors.white,
         fontWeight: FontWeight.bold,
         letterSpacing: size * -0.027,
         height: 0.95,
@@ -269,7 +279,7 @@ class _HeaderSectionState extends ConsumerState<HeaderSection>
             bottomRight: const Radius.circular(outerRadius),
           ),
           border: Border.all(
-            color: AppConstants.brass.withValues(alpha: 0.55),
+            color: Colors.blue.withValues(alpha: 0.55),
           ),
         ),
         child: ClipRRect(
