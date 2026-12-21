@@ -16,6 +16,7 @@ et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 ### Fixed
 
 - Empty the release target directory before copying, so a regenerated release keeps no file from an earlier build (`scripts/update-web-release.sh`).
+- Animate the avatar halo shadow alpha directly, and drop the shadow on faded elements, so Impeller no longer logs `SetInheritedOpacity` errors every frame on Linux (`lib/pages/header_section.dart`).
 
 ### Removed
 
