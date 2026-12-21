@@ -60,10 +60,11 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        decoration: AppTheme.glassDecoration(
-          color: _isHovered ? Colors.blue : Colors.blueGrey,
-          opacity: _isHovered ? 0.2 : 0.1,
-          borderRadius: 30,
+        decoration: BoxDecoration(
+          color: _isHovered
+              ? Color.lerp(AppConstants.brass, AppConstants.cream, 0.25)
+              : AppConstants.brass,
+          borderRadius: BorderRadius.circular(30),
         ),
         child: ElevatedButton.icon(
           onPressed: isCVAvailable && !_isLoading ? _downloadCV : null,
@@ -73,27 +74,27 @@ class _CVDownloadButtonState extends ConsumerState<CVDownloadButton> {
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    valueColor: AlwaysStoppedAnimation<Color>(AppConstants.ink),
                   ),
                 )
-              : Icon(
+              : const Icon(
                   Icons.download_rounded,
                   size: 20,
-                  color: _isHovered ? Colors.blue.shade300 : Colors.white,
+                  color: AppConstants.ink,
                 ),
           label: Text(
             ref.watch(stringsProvider).cvButton,
-            style: AppTheme.labelSmall(
-              color: _isHovered ? Colors.blue.shade300 : Colors.white,
+            style: AppTheme.lexendRegular(
+              13,
+              color: AppConstants.ink,
+              fontWeight: FontWeight.w600,
             ),
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30),
-            ),
+            foregroundColor: AppConstants.ink,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            shape: const StadiumBorder(),
             elevation: 0,
           ),
         ),
