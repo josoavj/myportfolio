@@ -92,6 +92,7 @@ class ProjectsSection extends ConsumerWidget {
         color: Colors.blue,
         opacity: 0.1,
         borderRadius: 30,
+        showShadow: false,
       ),
       child: OutlinedButton(
         onPressed: () {
