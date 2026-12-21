@@ -13,6 +13,15 @@ class EnStrings extends FrStrings {
   String get heroGreeting => 'Hi, I\'m';
 
   @override
+  String get heroRole => 'Full stack developer';
+
+  @override
+  String get heroSpecialties => 'Mobile and backend';
+
+  @override
+  String get heroPhotoAlt => 'Portrait of Josoa Vonjiniaina';
+
+  @override
   String get cvButton => 'My CV';
 
   @override
