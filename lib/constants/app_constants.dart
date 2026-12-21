@@ -11,12 +11,6 @@ class AppConstants {
   static const Color accentRed = Colors.red;
   static const Color accentPurple = Colors.purple;
 
-  // Palette du héros
-  static const Color ink = Color(0xFF0A0F14);
-  static const Color cream = Color(0xFFF4F0E4);
-  static const Color sage = Color(0xFF9DB3A4);
-  static const Color brass = Color(0xFFD6B05B);
-
   // Textes
   static const String heroName = 'Josoa Vonjiniaina';
   static const String location = 'Antananarivo, Madagascar';
