@@ -7,9 +7,19 @@ et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Changed
+
+- Wait up to 15 seconds for the GitHub statistics API instead of 10 (`lib/services/github_service.dart`).
+- Show the GitHub error message instead of fixed, invented figures when the statistics API fails (`lib/services/github_service.dart`).
+- Pin `material_ui` to `^1.12.0` (`pubspec.yaml`).
+
 ### Fixed
 
 - Empty the release target directory before copying, so a regenerated release keeps no file from an earlier build (`scripts/update-web-release.sh`).
+
+### Removed
+
+- Remove the unused `lib/config/secrets.dart` file that held a GitHub token in plain text.
 
 ## [3.0.0] - 2026-12-03
 
