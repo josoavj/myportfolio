@@ -118,6 +118,9 @@ abstract class AppStrings {
 
   // Page détail projet
   String get backLabel;
+  String get detailBackToProjects;
+  String get detailFacts;
+  String get detailLanguage;
   String get detailContext;
   String get detailSolution;
   String get detailArchitecture;

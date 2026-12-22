@@ -9,6 +9,12 @@ et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Rework the project detail page into a two-column layout with numbered sections, a slim side sheet and no app bar, keeping the existing theme colours (`lib/pages/project_detail_page.dart`).
+- Drop the line above the side sheet on wide screens on the project detail page (`lib/pages/project_detail_page.dart`).
+- Add the detail page labels for the back link, the side sheet and the language row in French and English (`lib/l10n/strings_fr.dart`).
+- Name the local language row of the project fact sheet main language, to tell it apart from the GitHub language breakdown (`lib/l10n/strings_fr.dart`).
+- Center the all projects window in a 1200 px column like the other sections, with left-aligned filters and the same card spacing as the projects section (`lib/pages/all_projects_modal.dart`).
+- Shrink the mobile menu item text and keep the top bar sharp and opaque while the menu is open, dimming only the page below it (`lib/widgets/top_bar.dart`).
 - Turn the top bar into a full-width 64 px glass bar with a blurred backdrop, square corners and no border line, with inline section links on wide screens and a round menu button on small screens (`lib/widgets/top_bar.dart`).
 - Give the mobile menu panel the same glass treatment and keep a single close button in the top bar (`lib/widgets/top_bar.dart`).
 - Rework the hero around an oversized two-line name and an arched portrait, with the existing dark blue theme colours (`lib/pages/header_section.dart`).

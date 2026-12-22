@@ -138,8 +138,18 @@ class _TopBarState extends ConsumerState<TopBar>
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final topInset = MediaQuery.paddingOf(context).top;
     final barHeight = _barHeight + topInset;
-    final topAlpha = _scrolled ? 0.74 : 0.60;
-    final bottomAlpha = _scrolled ? 0.52 : 0.34;
+    final topAlpha = _isMenuOpen ? 1.0 : (_scrolled ? 0.74 : 0.60);
+    final bottomAlpha = _isMenuOpen ? 1.0 : (_scrolled ? 0.52 : 0.34);
+
+    Widget withGlass(Widget child) {
+      if (_isMenuOpen) return child;
+      return ClipRect(
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: _glassBlur, sigmaY: _glassBlur),
+          child: child,
+        ),
+      );
+    }
 
     final bar = SizedBox(
       width: double.infinity,
@@ -154,116 +164,109 @@ class _TopBarState extends ConsumerState<TopBar>
             ),
           ],
         ),
-        child: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: _glassBlur, sigmaY: _glassBlur),
-            child: AnimatedContainer(
-              duration: reducedMotion ? Duration.zero : _barDuration,
-              curve: Curves.easeOutCubic,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    AppConstants.secondaryDark.withValues(alpha: topAlpha),
-                    AppConstants.secondaryDark.withValues(alpha: bottomAlpha),
-                  ],
-                ),
+        child: withGlass(
+          AnimatedContainer(
+            duration: reducedMotion ? Duration.zero : _barDuration,
+            curve: Curves.easeOutCubic,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  AppConstants.secondaryDark.withValues(alpha: topAlpha),
+                  AppConstants.secondaryDark.withValues(alpha: bottomAlpha),
+                ],
               ),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              Colors.white.withValues(alpha: 0.10),
-                              Colors.white.withValues(alpha: 0),
-                              Colors.lightBlue.withValues(alpha: 0.06),
-                            ],
-                            stops: const [0, 0.45, 1],
-                          ),
+            ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Colors.white.withValues(alpha: 0.10),
+                            Colors.white.withValues(alpha: 0),
+                            Colors.lightBlue.withValues(alpha: 0.06),
+                          ],
+                          stops: const [0, 0.45, 1],
                         ),
                       ),
                     ),
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(top: topInset),
-                    child: SizedBox(
-                      height: _barHeight,
-                      width: double.infinity,
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 1200),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: isWide ? 40 : 20,
-                            ),
-                            child: Row(
-                              children: [
-                                _ScaleTap(
-                                  onTap: _scrollToTop,
-                                  semanticLabel: strings.backToTopLabel,
-                                  hoverScale: 1.04,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: SizedBox(
-                                    height: 40,
-                                    child: Center(
-                                      child: Text(
-                                        'JV',
-                                        style: AppTheme.lexendRegular(
-                                          20,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                          letterSpacing: 1.2,
-                                          height: 1,
-                                        ),
+                ),
+                Padding(
+                  padding: EdgeInsets.only(top: topInset),
+                  child: SizedBox(
+                    height: _barHeight,
+                    width: double.infinity,
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1200),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: isWide ? 40 : 20,
+                          ),
+                          child: Row(
+                            children: [
+                              _ScaleTap(
+                                onTap: _scrollToTop,
+                                semanticLabel: strings.backToTopLabel,
+                                hoverScale: 1.04,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: SizedBox(
+                                  height: 40,
+                                  child: Center(
+                                    child: Text(
+                                      'JV',
+                                      style: AppTheme.lexendRegular(
+                                        20,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        letterSpacing: 1.2,
+                                        height: 1,
                                       ),
                                     ),
                                   ),
                                 ),
-                                if (isWide) ...[
-                                  const SizedBox(width: 24),
-                                  Expanded(
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        for (final section
-                                            in HomeSection.values)
-                                          _NavLink(
-                                            label: strings
-                                                .sectionLabel(section),
-                                            isActive:
-                                                section == _activeSection,
-                                            onTap: () =>
-                                                _scrollToSection(section),
-                                          ),
-                                      ],
-                                    ),
+                              ),
+                              if (isWide) ...[
+                                const SizedBox(width: 24),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      for (final section in HomeSection.values)
+                                        _NavLink(
+                                          label: strings.sectionLabel(section),
+                                          isActive: section == _activeSection,
+                                          onTap: () =>
+                                              _scrollToSection(section),
+                                        ),
+                                    ],
                                   ),
-                                  const SizedBox(width: 24),
-                                ] else
-                                  const Spacer(),
-                                _buildLanguageSwitch(),
-                                if (!isWide) ...[
-                                  const SizedBox(width: 10),
-                                  _buildMenuButton(strings),
-                                ],
+                                ),
+                                const SizedBox(width: 24),
+                              ] else
+                                const Spacer(),
+                              _buildLanguageSwitch(),
+                              if (!isWide) ...[
+                                const SizedBox(width: 10),
+                                _buildMenuButton(strings),
                               ],
-                            ),
+                            ],
                           ),
                         ),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -328,9 +331,8 @@ class _TopBarState extends ConsumerState<TopBar>
                   language: language,
                   isSelected: language == currentLanguage,
                   duration: duration,
-                  onTap: () => ref
-                      .read(languageProvider.notifier)
-                      .setLanguage(language),
+                  onTap: () =>
+                      ref.read(languageProvider.notifier).setLanguage(language),
                 ),
             ],
           ),
@@ -436,8 +438,7 @@ class _NavLinkState extends State<_NavLink> {
                         curve: Curves.easeOutCubic,
                         style: AppTheme.lexendRegular(
                           14,
-                          color:
-                              isHighlighted ? Colors.white : Colors.white70,
+                          color: isHighlighted ? Colors.white : Colors.white70,
                           fontWeight: widget.isActive
                               ? FontWeight.w600
                               : FontWeight.w500,
@@ -499,9 +500,8 @@ class _ScaleTapState extends State<_ScaleTap> {
 
   @override
   Widget build(BuildContext context) {
-    final scale = _isPressed
-        ? _pressedScale
-        : (_isHovered ? widget.hoverScale : 1.0);
+    final scale =
+        _isPressed ? _pressedScale : (_isHovered ? widget.hoverScale : 1.0);
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final border = widget.shape ?? const CircleBorder();
 
@@ -555,7 +555,7 @@ class _MenuRoute extends PopupRoute<HomeSection> {
   });
 
   @override
-  Color? get barrierColor => Colors.black.withValues(alpha: 0.55);
+  Color? get barrierColor => Colors.transparent;
 
   @override
   bool get barrierDismissible => true;
@@ -670,6 +670,7 @@ class _MenuPanelState extends State<_MenuPanel>
   static const Duration _stagger = Duration(milliseconds: 30);
   static const double _barHeight = 64;
   static const double _panelBlur = 24;
+  static const double _barrierOpacity = 0.55;
 
   late final AnimationController _itemsController;
   late final int _totalMs;
@@ -695,62 +696,77 @@ class _MenuPanelState extends State<_MenuPanel>
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top + _barHeight;
 
-    return Padding(
-      padding: EdgeInsets.only(top: topInset),
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: CallbackShortcuts(
-          bindings: {
-            const SingleActivator(LogicalKeyboardKey.escape): () =>
-                Navigator.of(context).pop(),
-          },
-          child: Focus(
-            autofocus: true,
-            child: SizedBox(
-              width: double.infinity,
-              child: DecoratedBox(
-                decoration: const BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x80000000),
-                      blurRadius: 24,
-                      offset: Offset(0, 12),
-                    ),
-                  ],
-                ),
-                child: ClipRect(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(
-                      sigmaX: _panelBlur,
-                      sigmaY: _panelBlur,
-                    ),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            AppConstants.secondaryDark
-                                .withValues(alpha: 0.80),
-                            AppConstants.secondaryDark
-                                .withValues(alpha: 0.64),
-                          ],
+    return Stack(
+      children: [
+        Positioned(
+          top: topInset,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: IgnorePointer(
+            child: ColoredBox(
+              color: Colors.black.withValues(alpha: _barrierOpacity),
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.only(top: topInset),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: CallbackShortcuts(
+              bindings: {
+                const SingleActivator(LogicalKeyboardKey.escape): () =>
+                    Navigator.of(context).pop(),
+              },
+              child: Focus(
+                autofocus: true,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0x80000000),
+                          blurRadius: 24,
+                          offset: Offset(0, 12),
                         ),
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildHeader(),
-                              const SizedBox(height: 4),
-                              for (final (index, section)
-                                  in widget.sections.indexed)
-                                _buildItem(index, section),
-                            ],
+                      ],
+                    ),
+                    child: ClipRect(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(
+                          sigmaX: _panelBlur,
+                          sigmaY: _panelBlur,
+                        ),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                AppConstants.secondaryDark
+                                    .withValues(alpha: 0.80),
+                                AppConstants.secondaryDark
+                                    .withValues(alpha: 0.64),
+                              ],
+                            ),
+                          ),
+                          child: Material(
+                            color: Colors.transparent,
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _buildHeader(),
+                                  const SizedBox(height: 4),
+                                  for (final (index, section)
+                                      in widget.sections.indexed)
+                                    _buildItem(index, section),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -761,7 +777,7 @@ class _MenuPanelState extends State<_MenuPanel>
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 
@@ -797,10 +813,10 @@ class _MenuPanelState extends State<_MenuPanel>
     if (MediaQuery.disableAnimationsOf(context)) return item;
 
     final start = (_stagger.inMilliseconds * index) / _totalMs;
-    final end = ((_stagger.inMilliseconds * index +
-                _itemDuration.inMilliseconds) /
-            _totalMs)
-        .clamp(0.0, 1.0);
+    final end =
+        ((_stagger.inMilliseconds * index + _itemDuration.inMilliseconds) /
+                _totalMs)
+            .clamp(0.0, 1.0);
 
     return AnimatedBuilder(
       animation: _itemsController,
@@ -862,7 +878,7 @@ class _MenuItemState extends State<_MenuItem> {
             child: AnimatedContainer(
               duration: duration,
               curve: Curves.easeOutCubic,
-              height: 56,
+              height: 50,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               decoration: BoxDecoration(
                 color: widget.isActive
@@ -889,7 +905,7 @@ class _MenuItemState extends State<_MenuItem> {
                     child: Text(
                       widget.index.toString().padLeft(2, '0'),
                       style: AppTheme.lexendRegular(
-                        12,
+                        11,
                         color: widget.isActive
                             ? Colors.blue.shade200
                             : Colors.grey,
@@ -901,7 +917,7 @@ class _MenuItemState extends State<_MenuItem> {
                     child: Text(
                       widget.label,
                       style: AppTheme.lexendRegular(
-                        19,
+                        16,
                         color: widget.isActive
                             ? Colors.blue.shade200
                             : (_isHovered ? Colors.white : Colors.white70),
