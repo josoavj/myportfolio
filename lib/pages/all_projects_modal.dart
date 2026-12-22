@@ -23,6 +23,9 @@ class AllProjectsModal extends ConsumerStatefulWidget {
 }
 
 class _AllProjectsModalState extends ConsumerState<AllProjectsModal> {
+  static const double _contentMaxWidth = 1200;
+  static const double _gridSpacing = 25;
+
   /// null : toutes les catégories.
   ProjectCategory? selectedCategory;
 
@@ -61,106 +64,114 @@ class _AllProjectsModalState extends ConsumerState<AllProjectsModal> {
       backgroundColor: const Color(0xFF0D1117).withValues(alpha: 0.98),
       child: Container(
         padding: EdgeInsets.only(
-          left: isSmall ? 12 : 20,
-          right: isSmall ? 12 : 20,
+          left: isSmall ? 16 : 40,
+          right: isSmall ? 16 : 40,
           top: isSmall ? 40 : 24,
           bottom: isSmall ? 16 : 24,
         ),
-        child: Column(
-          children: [
-            // Header avec titre et bouton fermeture
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Text(
-                    strings.allProjectsTitle(projects.length),
-                    style: AppTheme.lexendRegular(
-                      isSmall ? 20 : 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                // Header avec titre et bouton fermeture
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        strings.allProjectsTitle(projects.length),
+                        style: AppTheme.lexendRegular(
+                          isSmall ? 20 : 28,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ).withFadeIn(),
                     ),
-                  ).withFadeIn(),
+                    IconButton(
+                      icon: const Icon(Icons.close,
+                          color: Colors.white, size: 28),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ],
                 ),
-                IconButton(
-                  icon: const Icon(Icons.close, color: Colors.white, size: 28),
-                  onPressed: () => Navigator.pop(context),
+                const SizedBox(height: 20),
+
+                // Filtres par catégorie
+                if (isSmall)
+                  SizedBox(
+                    height: 65,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: categories
+                            .map((category) => Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 8),
+                                  child: _buildChip(category, fontSize: 13),
+                                ))
+                            .toList(),
+                      ),
+                    ),
+                  )
+                else
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    alignment: WrapAlignment.start,
+                    children: categories
+                        .map((category) => _buildChip(category, fontSize: 14))
+                        .toList(),
+                  ),
+                const SizedBox(height: 20),
+
+                // Grille des projets filtrés
+                Expanded(
+                  child: projects.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.folder_off,
+                                size: 64,
+                                color: Colors.grey.withValues(alpha: 0.5),
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                strings.projectsEmpty,
+                                style: AppTheme.lexendRegular(
+                                  18,
+                                  color: Colors.grey.withValues(alpha: 0.7),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : GridView.builder(
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: isSmall ? 1 : (isMobile ? 2 : 3),
+                            crossAxisSpacing: _gridSpacing,
+                            mainAxisSpacing: _gridSpacing,
+                            // Hauteur fixe : un ratio rend la carte trop basse sur
+                            // grand écran et coupe la description.
+                            mainAxisExtent: ProjectCard.cardExtent,
+                          ),
+                          itemCount: projects.length,
+                          itemBuilder: (context, index) {
+                            final project = projects[index];
+                            return ProjectCard(
+                              project: project,
+                              onTap: () => openProject(context, project),
+                            );
+                          },
+                        ),
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-
-            // Filtres par catégorie
-            if (isSmall)
-              SizedBox(
-                height: 65,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: categories
-                        .map((category) => Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 8),
-                              child: _buildChip(category, fontSize: 13),
-                            ))
-                        .toList(),
-                  ),
-                ),
-              )
-            else
-              Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                alignment: WrapAlignment.center,
-                children: categories
-                    .map((category) => _buildChip(category, fontSize: 14))
-                    .toList(),
-              ),
-            const SizedBox(height: 20),
-
-            // Grille des projets filtrés
-            Expanded(
-              child: projects.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.folder_off,
-                            size: 64,
-                            color: Colors.grey.withValues(alpha: 0.5),
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            strings.projectsEmpty,
-                            style: AppTheme.lexendRegular(
-                              18,
-                              color: Colors.grey.withValues(alpha: 0.7),
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : GridView.builder(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: isSmall ? 1 : (isMobile ? 2 : 3),
-                        crossAxisSpacing: isSmall ? 12 : 16,
-                        mainAxisSpacing: isSmall ? 12 : 16,
-                        // Hauteur fixe : un ratio rend la carte trop basse sur
-                        // grand écran et coupe la description.
-                        mainAxisExtent: ProjectCard.cardExtent,
-                      ),
-                      itemCount: projects.length,
-                      itemBuilder: (context, index) {
-                        final project = projects[index];
-                        return ProjectCard(
-                          project: project,
-                          onTap: () => openProject(context, project),
-                        );
-                      },
-                    ),
-            ),
-          ],
+          ),
         ),
       ),
     );
