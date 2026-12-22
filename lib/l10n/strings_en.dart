@@ -304,7 +304,7 @@ class EnStrings extends FrStrings {
   String get detailFacts => 'Fact sheet';
 
   @override
-  String get detailLanguage => 'Language';
+  String get detailLanguage => 'Main language';
 
   @override
   String get detailContext => 'Context and goal';
