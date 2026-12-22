@@ -298,6 +298,15 @@ class EnStrings extends FrStrings {
   String get backLabel => 'Back';
 
   @override
+  String get detailBackToProjects => 'Back to projects';
+
+  @override
+  String get detailFacts => 'Fact sheet';
+
+  @override
+  String get detailLanguage => 'Language';
+
+  @override
   String get detailContext => 'Context and goal';
 
   @override
