@@ -50,7 +50,7 @@ class ProjectDetailPage extends ConsumerWidget {
       isSmall: !isWide,
       strings: strings,
     );
-    final sideColumn = _SideColumn(project: project);
+    final sideColumn = _SideColumn(project: project, isWide: isWide);
 
     return Scaffold(
       backgroundColor: _background,
@@ -868,8 +868,9 @@ class _BulletList extends StatelessWidget {
 
 class _SideColumn extends ConsumerWidget {
   final Project project;
+  final bool isWide;
 
-  const _SideColumn({required this.project});
+  const _SideColumn({required this.project, required this.isWide});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -881,6 +882,7 @@ class _SideColumn extends ConsumerWidget {
     final blocks = <Widget>[
       _SideBlock(
         title: strings.detailFacts,
+        hasTopBorder: !isWide,
         child: _Facts(project: p, strings: strings),
       ),
       if (p.stackByLayer.isNotEmpty || p.technologies.isNotEmpty)
@@ -928,15 +930,22 @@ class _SideColumn extends ConsumerWidget {
 class _SideBlock extends StatelessWidget {
   final String title;
   final Widget child;
+  final bool hasTopBorder;
 
-  const _SideBlock({required this.title, required this.child});
+  const _SideBlock({
+    required this.title,
+    required this.child,
+    this.hasTopBorder = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(top: 17),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: _line)),
+      padding: EdgeInsets.only(top: hasTopBorder ? 17 : 0),
+      decoration: BoxDecoration(
+        border: hasTopBorder
+            ? const Border(top: BorderSide(color: _line))
+            : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
