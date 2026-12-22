@@ -308,6 +308,15 @@ class FrStrings extends AppStrings {
   String get backLabel => 'Retour';
 
   @override
+  String get detailBackToProjects => 'Retour aux projets';
+
+  @override
+  String get detailFacts => 'Fiche';
+
+  @override
+  String get detailLanguage => 'Langage';
+
+  @override
   String get detailContext => 'Contexte et objectif';
 
   @override
