@@ -314,7 +314,7 @@ class FrStrings extends AppStrings {
   String get detailFacts => 'Fiche';
 
   @override
-  String get detailLanguage => 'Langage';
+  String get detailLanguage => 'Langage principal';
 
   @override
   String get detailContext => 'Contexte et objectif';
