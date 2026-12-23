@@ -15,12 +15,9 @@ releases/
 ├── v1.4.0/          # Version 1.4.0
 ├── v1.5.0/          # Version 1.5.0
 ├── v1.6.0/          # Version 1.6.0 (dernière)
-├── web-v1.3.0/      # Web build v1.3.0
-├── web-v1.3.1/      # Web build v1.3.1
-├── web-v1.4.0/      # Web build v1.4.0
-├── web-v1.5.0/      # Web build v1.5.0
-├── web-v1.6.0/      # Web build v1.6.0 (actuelle - servie par Vercel)
-├── web-v2.0.0/      # Web build v2.0.0
-├── current/         # Symlink → web-v2.0.0 (servie par Vercel)
+├── web-v2.1.0/      # Web build v2.1.0
+├── web-v3.0.0/      # Web build v3.0.0
+├── web-v3.1.0/      # Web build v3.1.0 (actuelle - servie par Vercel)
+├── current/         # Symlink → web-v3.1.0 (servie par Vercel)
 └── .gitkeep         # Garde le dossier dans Git
 ```
