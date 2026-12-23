@@ -9,6 +9,7 @@ et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Update the release folder tree to match the published web builds and the current symlink (`releases/README.md`).
 - Rework the project detail page into a two-column layout with numbered sections, a slim side sheet and no app bar, keeping the existing theme colours (`lib/pages/project_detail_page.dart`).
 - Drop the line above the side sheet on wide screens on the project detail page (`lib/pages/project_detail_page.dart`).
 - Add the detail page labels for the back link, the side sheet and the language row in French and English (`lib/l10n/strings_fr.dart`).
